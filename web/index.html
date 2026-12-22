@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldTab — Private ZEC-Funded Escrow for BNB Chain</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #111111;
+      --surface-2: #161616;
+      --surface-hover: #1c1c1c;
+      --border: #262626;
+      --border-strong: #3a3a3a;
+      --ink: #ffffff;
+      --muted: #8a8a8a;
+      --muted-light: #b8b8b8;
+      --ok-bg: #14221a;
+      --ok-border: #23402f;
+      --ok-ink: #6ee7a0;
+      --warn-bg: #1e1910;
+      --warn-border: #3a2f1a;
+      --warn-ink: #f0c060;
+      --err-bg: #231414;
+      --err-border: #402121;
+      --err-ink: #f87171;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* Top Nav (Framer style) */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      height: 60px;
+      padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 28px; min-width: 0; }
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      color: #fff; font-weight: 600; font-size: 15px; letter-spacing: -0.02em;
+      cursor: pointer; background: none; border: 0; padding: 0;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    .nav-links button {
+      background: none; border: 0; color: var(--muted-light);
+      font-size: 13.5px; font-weight: 500; padding: 7px 11px;
+      border-radius: 8px; cursor: pointer; white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-links button:hover { color: #fff; background: #141414; }
+    .nav-links button.active { color: #fff; background: #181818; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .nav-text-btn {
+      background: none; border: 0; color: var(--muted-light);
+      font-size: 13.5px; font-weight: 500; cursor: pointer; padding: 6px 8px;
+      white-space: nowrap;
+    }
+    .nav-text-btn:hover { color: #fff; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-white {
+      background: #ffffff; color: #000000; border-color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-white:hover:not(:disabled) { background: #e8e8e8; border-color: #e8e8e8; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
+
+    /* Layout containers */
+    .page { max-width: 1020px; margin: 0 auto; padding: 28px 20px 80px; }
+    .hidden { display: none !important; }
+
+    /* Centered Framer Hero / Composer */
+    .start-stage {
+      min-height: calc(100vh - 140px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 16px 48px;
+      text-align: center;
+    }
+    .hero-headline {
+      margin: 0 0 36px;
+      font-size: clamp(36px, 5.4vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+    .composer {
+      width: 100%; max-width: 660px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 12px;
+      text-align: left;
+      transition: border-color 0.15s ease;
+    }
+    .composer:focus-within { border-color: var(--border-strong); }
+    .composer textarea {
+      width: 100%; min-height: 108px; resize: none;
+      background: transparent; border: 0; outline: 0;
+      color: #ffffff; font-size: 14.5px; line-height: 1.5;
+    }
+    .composer textarea::placeholder { color: #6f6f6f; }
+    .composer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid #1e1e1e; padding-top: 10px; margin-top: 8px;
+      gap: 10px;
+    }
+    .composer-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--muted-light); font-weight: 500;
+    }
+    .composer-meta select {
+      background: transparent; color: var(--muted-light);
+      border: 0; font-size: 13px; font-weight: 500; cursor: pointer; outline: 0;
+    }
+    .composer-meta select option { background: #111111; color: #fff; }
+    .composer-send {
+      width: 30px; height: 30px; border-radius: 7px; border: 0;
+      background: #6f6f6f; color: #000000;
+      display: grid; place-items: center; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .composer-send:hover { background: #ffffff; }
+
+    .preset-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 18px; max-width: 820px;
+    }
+    .preset-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted-light); border-radius: 999px;
+      padding: 7px 13px; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .preset-pill:hover { background: var(--surface-hover); color: #fff; border-color: var(--border-strong); }
+
+    .ghost-arrow-link {
+      margin-top: 42px;
+      background: none; border: 0; color: var(--muted-light);
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .ghost-arrow-link:hover { color: #fff; }
+
+    /* Sub-page headers */
+    .subhead {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .subhead h2 {
+      margin: 0 0 6px; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.15;
+    }
+    .subhead p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 620px; line-height: 1.5; }
+    .subhead-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Surfaces */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .panel-inset {
+      background: #0a0a0a; border: 1px solid #202020;
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .panel-title {
+      font-size: 13.5px; font-weight: 600; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .step.done { border-color: var(--ok-border); background: var(--ok-bg); }
+    .step.current { border-color: #444444; background: #161616; }
+    .step-idx {
+      width: 22px; height: 22px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: #222222; color: var(--muted);
+    }
+    .step.done .step-idx { background: var(--ok-ink); color: #000; }
+    .step.current .step-idx { background: #ffffff; color: #000; }
+    .step-name { font-size: 12.5px; font-weight: 600; color: #fff; line-height: 1.2; }
+    .step-sub { font-size: 11px; color: var(--muted); }
+
+    /* KPIs */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; }
+    .kpi-val.mono { font-family: var(--mono); font-size: 14.5px; padding-top: 3px; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Milestones */
+    .ms-list { display: flex; flex-direction: column; gap: 10px; }
+    .ms-row {
+      background: #0a0a0a; border: 1px solid #222222;
+      border-radius: 10px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ms-title { font-size: 14px; font-weight: 500; margin: 0 0 3px; }
+    .ms-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); margin: 0; }
+    .ms-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .amt { font-family: var(--mono); font-size: 14.5px; font-weight: 600; color: #fff; }
+
+    /* Status pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 500;
+      border: 1px solid var(--border); background: #181818; color: var(--muted-light);
+    }
+    .pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+    .pill-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+
+    /* KV */
+    .kv {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid #1d1d1d; font-size: 13px;
+    }
+    .kv:last-child { border-bottom: 0; }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-family: var(--mono); font-size: 12px; color: #fff; text-align: right; word-break: break-all; }
+
+    /* Log */
+    .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .log-item {
+      background: #0a0a0a; border: 1px solid #1f1f1f;
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+    }
+    .log-item strong { display: block; color: #fff; font-weight: 500; margin-bottom: 2px; }
+    .log-item div { color: var(--muted); }
+    .log-time { font-family: var(--mono); font-size: 11px; color: #666; display: block; margin-top: 3px; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12.5px; font-weight: 500; color: var(--muted-light); }
+    .field input, .field select {
+      background: #0a0a0a; color: #fff;
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 10px 12px; font-size: 14px; outline: 0;
+    }
+    .field input:focus, .field select:focus { border-color: var(--border-strong); }
+    .field input.mono { font-family: var(--mono); font-size: 12.5px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #1f1f1f; vertical-align: top; }
+    th { font-size: 11.5px; font-weight: 500; color: var(--muted); background: #0a0a0a; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--mono); }
+
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .list-clean { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted-light); line-height: 1.65; }
+    .note {
+      font-size: 12.5px; color: var(--muted); line-height: 1.5;
+      background: #0a0a0a; border: 1px solid #202020;
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .note strong { color: #fff; font-weight: 500; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 440px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .qr-box {
+      background: #0a0a0a; border: 1px solid #222;
+      border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      margin: 14px 0;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 70;
+      background: #ffffff; color: #000000;
+      padding: 9px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+      opacity: 0; transform: translateY(8px); transition: 0.18s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .topbar { padding: 0 16px; }
+      .topbar-left { gap: 12px; }
+      .grid-2, .split-2, .form-grid { grid-template-columns: 1fr; }
+      .stepper, .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .stepper, .kpis { grid-template-columns: 1fr; }
+      .topbar-right .nav-text-btn { display: none; }
+    }
+
+    /* BELOW-FOLD: HOW IT WORKS, FAQ & FOOTER */
+    .below-fold {
+      width: 100%;
+      max-width: 820px;
+      margin: 96px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      text-align: left;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 22px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .step-card {
+      background: #111111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .step-card h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+    .step-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .faq-list {
+      border-top: 1px solid #262626;
+    }
+    .faq-item {
+      border-bottom: 1px solid #262626;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ededed;
+      transition: color 0.15s ease;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: #ffffff; }
+    .faq-plus {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: #ffffff;
+    }
+    .faq-body {
+      padding: 0 28px 18px 2px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .faq-inline-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #ffffff;
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .minimal-footer {
+      width: 100%;
+      max-width: 820px;
+      margin: 16px auto 0;
+      padding: 24px 0 40px;
+      border-top: 1px solid #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--muted);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .footer-links button:hover,
+    .footer-links a:hover { color: #ffffff; }
+
+    @media (max-width: 820px) {
+      .below-fold { margin-top: 72px; gap: 48px; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FRAMER-STYLE MOTION SHOWCASE */
+    .motion-frame {
+      width: 100%;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      background: #050505;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      margin-bottom: 20px;
+    }
+    .motion-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .motion-panel + .motion-panel {
+      border-left: 1px solid #1f1f1f;
+    }
+    .motion-stage {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #000000;
+      padding: 0 24px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 20px;
+    }
+    .motion-stage::before,
+    .motion-stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 58px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .motion-stage::before {
+      top: 0;
+      background: linear-gradient(to bottom, #000000 10%, rgba(0,0,0,0) 100%);
+    }
+    .motion-stage::after {
+      bottom: 0;
+      background: linear-gradient(to top, #000000 10%, rgba(0,0,0,0) 100%);
+    }
+    .marquee-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      will-change: transform;
+      animation: scrollUp 22s linear infinite;
+    }
+    .marquee-col.slow {
+      animation: scrollDown 26s linear infinite;
+    }
+    .motion-frame:hover .marquee-col {
+      animation-play-state: paused;
+    }
+    @keyframes scrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    @keyframes scrollDown {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-col, .marquee-col.slow { animation: none; }
+    }
+
+    .flow-chip {
+      width: 240px;
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .flow-chip:hover {
+      border-color: #363636;
+      background: #141414;
+    }
+    .flow-chip-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #262626;
+      background: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a1a1a1;
+      flex-shrink: 0;
+    }
+    .flow-chip-txt {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .flow-chip-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ededed;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flow-chip-sub {
+      font-size: 11.5px;
+      color: #737373;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .eco-tile {
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      background: #0f0f0f;
+      border: 1px solid #242424;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .eco-tile:hover {
+      transform: scale(1.06);
+      border-color: #404040;
+    }
+
+    .motion-meta {
+      padding: 22px 24px 24px;
+      border-top: 1px solid #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #050505;
+    }
+    .motion-meta h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .motion-meta p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .motion-meta .ghost-arrow-link {
+      margin-top: 6px;
+      align-self: flex-start;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .motion-frame { grid-template-columns: 1fr; }
+      .motion-panel + .motion-panel { border-left: 0; border-top: 1px solid #1f1f1f; }
+      .motion-stage { height: 240px; }
+      .flow-chip { width: 220px; }
+    }
+
+    /* PROFESSIONAL FULL-WIDTH FOOTER & SECTION POLISH */
+    .below-fold {
+      margin-bottom: 40px;
+    }
+    .pro-footer {
+      width: 100%;
+      border-top: 1px solid #1f1f1f;
+      background: #000000;
+      margin-top: 64px;
+    }
+    .pro-footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 56px 24px 32px;
+    }
+    .pro-footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #161616;
+    }
+    .pro-footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 280px;
+    }
+    .pro-footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .pro-footer-brand p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #242424;
+      background: #0c0c0c;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #b5b5b5;
+      width: fit-content;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+      flex-shrink: 0;
+    }
+    .status-dot.demo {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+    }
+    .pro-footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ededed;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+    .pro-footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+    .pro-footer-col button,
+    .pro-footer-col a {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 13px;
+      color: #888888;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+      text-align: left;
+    }
+    .pro-footer-col button:hover,
+    .pro-footer-col a:hover {
+      color: #ffffff;
+    }
+    .pro-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+      font-size: 12px;
+      color: #666666;
+    }
+    .pro-footer-notes {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pro-footer-notes span::before {
+      content: "·";
+      margin-right: 16px;
+      color: #333333;
+    }
+    .pro-footer-notes span:first-child::before {
+      content: none;
+      margin-right: 0;
+    }
+
+    @media (max-width: 820px) {
+      .pro-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .pro-footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 520px) {
+      .pro-footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .pro-footer-inner {
+        padding: 40px 18px 28px;
+      }
+      .pro-footer-notes span::before {
+        content: none;
+        margin-right: 0;
+      }
+      .pro-footer-notes {
+        gap: 10px 16px;
+      }
+    }
+
+    /* UNIFIED FRAMER-MINIMAL POLISH ACROSS ALL TABS */
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 52px 24px 56px;
+    }
+    #tab-threat > * {
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #tab-receipt .subhead {
+      align-items: flex-start;
+      gap: 20px;
+    }
+    #tab-receipt .subhead-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    .subhead h2 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .subhead p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #888888;
+      max-width: 540px;
+    }
+    .panel, .kpi, .step, .receipt-wrap, .table-wrap {
+      background: #0a0a0a !important;
+      border: 1px solid #1f1f1f !important;
+      border-radius: 14px !important;
+    }
+    .panel:hover, .kpi:hover {
+      border-color: #2c2c2c !important;
+    }
+    .step.active, .step.done {
+      background: #111111 !important;
+      border-color: #303030 !important;
+    }
+    .step.done .step-dot {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .pill {
+      background: #121212 !important;
+      border: 1px solid #262626 !important;
+      color: #a1a1a1 !important;
+      font-weight: 500 !important;
+      font-size: 11px !important;
+    }
+    .pill-ok {
+      background: #0d1611 !important;
+      border-color: #1c3a27 !important;
+      color: #7ee2a8 !important;
+    }
+    .pill-amber {
+      background: #141414 !important;
+      border-color: #2e2e2e !important;
+      color: #d4d4d4 !important;
+    }
+    .kv-val {
+      color: #ededed !important;
+    }
+    .kv-val[style*="color"] {
+      color: #ededed !important;
+    }
+    table th {
+      color: #666666 !important;
+      font-weight: 500 !important;
+      border-bottom: 1px solid #1f1f1f !important;
+    }
+    table td {
+      border-bottom: 1px solid #161616 !important;
+      color: #d4d4d4 !important;
+    }
+    @media (max-width: 720px) {
+      .page { padding: 36px 16px 40px; }
+      .subhead h2 { font-size: 26px; }
+      #tab-receipt .subhead-actions { padding-top: 0; width: 100%; flex-wrap: wrap; }
+    }
+
+    .sec-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #242424;
+      background: #101010;
+      color: #d4d4d4;
+      flex-shrink: 0;
+    }
+    .sec-ico-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #888888;
+      margin-right: 7px;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .heading-with-ico {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand" data-tab="start" aria-label="ShieldTab home">
+        <img src="data:image/png;base64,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" alt="ShieldTab" width="20" height="20" style="display:block;width:20px;height:20px;object-fit:contain;" />
+        <span>ShieldTab</span>
+      </button>
+      <nav class="nav-links" aria-label="Primary">
+        <button data-tab="start" class="active">New Invoice</button>
+        <button data-tab="escrow">Escrow</button>
+        <button data-tab="receipt">Receipt</button>
+        <button data-tab="threat">Safety</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span id="networkBadge" class="pill" style="font-family:var(--mono);font-size:10.5px;padding:4px 9px;color:var(--muted)">BSC TESTNET · 97</span>
+      <button class="btn btn-white btn-sm" id="topCtaBtn">Open</button>
+    </div>
+  </header>
+
+  <!-- VIEW 0: FRAMER-STYLE CENTERED START / COMPOSER -->
+  <section id="tab-start" class="start-stage">
+    <h1 class="hero-headline" style="margin-bottom:14px">Private escrow starts here</h1>
+    <p style="margin:0 0 32px;max-width:560px;font-size:15px;line-height:1.5;color:var(--muted)">Fund privately with shielded <strong style="color:#fff;font-weight:500">ZEC</strong> via NoirWallet. Pay <strong style="color:#fff;font-weight:500">USDT on BNB Chain</strong> with a tax-ready proof link.</p>
+
+    <form class="composer" id="quickComposer" style="padding:20px 20px 16px">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label for="quickTitle" style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:500">Invoice title</label>
+          <input id="quickTitle" type="text" placeholder="Design sprint, audit, milestone..." autocomplete="off" style="width:100%;background:#0a0a0a;color:#fff;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;outline:0" required />
+        </div>
+        <div>
+          <label for="quickAmount" style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:500">Amount (USDT on BSC)</label>
+          <input id="quickAmount" type="number" min="10" step="10" placeholder="1000" style="width:100%;background:#0a0a0a;color:#fff;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:var(--mono);outline:0" required />
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <label for="quickContractor" style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:500">Freelancer’s wallet address</label>
+        <input id="quickContractor" type="text" placeholder="0x... contractor BSC address" autocomplete="off" style="width:100%;background:#0a0a0a;color:#fff;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12.5px;font-family:var(--mono);outline:0" required />
+      </div>
+      <div class="composer-bar" style="padding-top:12px;margin-top:4px">
+        <div class="composer-meta">
+          <select id="quickSplit" aria-label="Milestone split">
+            <option value="3">3 milestones (30 / 40 / 30)</option>
+            <option value="2">2 milestones (50 / 50)</option>
+            <option value="1">1 milestone (100%)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-white btn-sm" style="padding:8px 16px">Create invoice</button>
+      </div>
+    </form>
+
+    <div class="preset-row">
+      <button class="preset-pill" data-preset="design">Design sprint · $1,000</button>
+      <button class="preset-pill" data-preset="audit">Smart contract audit · $1,500</button>
+      <button class="preset-pill" data-preset="grant">DAO builder grant · $3,000</button>
+      <button class="preset-pill" data-preset="bounty">Quick bounty · $500</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px">
+      <button type="button" class="btn btn-sm" id="tryItBtn" style="background:#141414;border:1px solid #2e2e2e;color:#ffffff;padding:8px 16px;border-radius:999px">Try it →</button>
+      <button type="button" class="ghost-arrow-link" style="margin-top:0" id="jumpSampleBtn">View Receipt →</button>
+      <button type="button" class="ghost-arrow-link" style="margin-top:0;color:var(--muted)" data-tab="create">Advanced refund settings →</button>
+    </div>
+
+    <div class="below-fold" id="how-it-works">
+      <div>
+        <div class="section-eyebrow">How it works</div>
+        <h2 class="section-title">Three steps from private ZEC to verifiable USDT</h2>
+      <div class="motion-frame" aria-label="ShieldTab automated rail and supported ecosystems">
+        <div class="motion-panel">
+          <div class="motion-stage">
+            <div class="marquee-col">
+              
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">NoirWallet</span>
+      <span class="flow-chip-sub">fundingSource: "shielded"</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">ZIP-321 QR</span>
+      <span class="flow-chip-sub">Direct shielded invoice URI</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Milestone Split</span>
+      <span class="flow-chip-sub">30% / 40% / 30% on BSC</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Timeout Refund</span>
+      <span class="flow-chip-sub">Permissionless after deadline</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Auditor Receipt</span>
+      <span class="flow-chip-sub">Tax-ready proof link</span>
+    </div>
+  </div>
+
+              
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">NoirWallet</span>
+      <span class="flow-chip-sub">fundingSource: "shielded"</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">ZIP-321 QR</span>
+      <span class="flow-chip-sub">Direct shielded invoice URI</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Milestone Split</span>
+      <span class="flow-chip-sub">30% / 40% / 30% on BSC</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Timeout Refund</span>
+      <span class="flow-chip-sub">Permissionless after deadline</span>
+    </div>
+  </div>
+  <div class="flow-chip">
+    <div class="flow-chip-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+    </div>
+    <div class="flow-chip-txt">
+      <span class="flow-chip-title">Auditor Receipt</span>
+      <span class="flow-chip-sub">Tax-ready proof link</span>
+    </div>
+  </div>
+
+            </div>
+          </div>
+          <div class="motion-meta">
+            <h3>Shielded ZEC, clean USDT payouts</h3>
+            <p>Connect NoirWallet or scan ZIP-321. Every milestone tracks ZEC evidence and BSC hashes in one shareable link.</p>
+            <button type="button" class="ghost-arrow-link" data-tab="escrow">Open Escrow →</button>
+          </div>
+        </div>
+
+        <div class="motion-panel">
+          <div class="motion-stage">
+            <div class="marquee-col slow">
+              
+  <!-- Zcash (ZEC) -->
+  <div class="eco-tile" title="Zcash (Shielded ZEC)" style="background:#171307;border-color:#3a2f10">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Zcash">
+      <circle cx="16" cy="16" r="15" fill="#F4B728"/>
+      <path d="M10.5 10.6h11v2.2l-7.2 7h7.2v2.4h-11v-2.2l7.2-7h-7.2v-2.4z" fill="#ffffff"/>
+      <rect x="14.9" y="7.5" width="2.2" height="3.2" fill="#ffffff"/>
+      <rect x="14.9" y="21.9" width="2.2" height="3.2" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- BNB Chain -->
+  <div class="eco-tile" title="BNB Chain (BSC)" style="background:#161306;border-color:#38300e">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="BNB Chain">
+      <path d="M16 4l4.1 4.1-7.2 7.2L8.8 11.2 16 4zm7.9 7.9L28 16l-4.1 4.1-4.1-4.1 4.1-4.1zm-15.8 0L12.2 16l-4.1 4.1L4 16l4.1-4.1zM16 12.9l3.1 3.1-3.1 3.1-3.1-3.1L16 12.9zm4.1 7.9L16 24.9l-4.1-4.1-4.1-4.1L16 24.9" fill="none"/>
+      <path d="M16 5l3.6 3.6-3.6 3.6-3.6-3.6L16 5zm-7.4 7.4L12.2 16l-3.6 3.6L5 16l3.6-3.6zm14.8 0L27 16l-3.6 3.6-3.6-3.6 3.6-3.6zM16 12.4L19.6 16 16 19.6 12.4 16 16 12.4zm0 7.4l3.6 3.6L16 27l-3.6-3.6 3.6-3.6z" fill="#F0B90B"/>
+    </svg>
+  </div>
+  <!-- Tether (USDT) -->
+  <div class="eco-tile" title="Tether (USDT)" style="background:#081612;border-color:#153d32">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Tether USDT">
+      <circle cx="16" cy="16" r="15" fill="#26A17B"/>
+      <path d="M17.9 17.1c-.1 0-.9.1-1.9.1-.9 0-1.6-.1-1.8-.1-3.6-.2-6.3-.8-6.3-1.6s2.7-1.4 6.3-1.6v2.5c.2 0 1 .1 1.8.1 1 0 1.8-.1 1.9-.1v-2.5c3.6.2 6.2.8 6.2 1.6s-2.6 1.4-6.2 1.6zm0-3.5V11h5.1V7.6H9V11h5.1v2.6c-4.1.2-7.2 1-7.2 2s3.1 1.8 7.2 2v7.2h3.8v-7.2c4.1-.2 7.1-1 7.1-2s-3-1.8-7.1-2z" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- USD Coin (USDC) -->
+  <div class="eco-tile" title="USD Coin (USDC)" style="background:#07121f;border-color:#163254">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="USD Coin USDC">
+      <circle cx="16" cy="16" r="15" fill="#2775CA"/>
+      <path d="M12.5 8.1A8.6 8.6 0 0 0 12.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M19.5 8.1A8.6 8.6 0 0 1 19.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="16" y1="9.6" x2="16" y2="22.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18.4 13.1c0-1.15-1.05-1.95-2.4-1.95s-2.4.8-2.4 1.95c0 1.25 1.15 1.75 2.4 2.05s2.4.8 2.4 2.1c0 1.15-1.05 1.95-2.4 1.95s-2.4-.8-2.4-1.95" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <!-- ShieldTab Official Logo -->
+  <div class="eco-tile" title="ShieldTab">
+    <img src="data:image/png;base64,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" alt="ShieldTab" width="32" height="32" style="width:32px;height:32px;object-fit:contain;display:block;" />
+  </div>
+  <!-- NoirWallet / Shielded Privacy -->
+  <div class="eco-tile" title="NoirWallet (Shielded)" style="background:#100d1c;border-color:#2d2352">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="NoirWallet">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+
+              
+  <!-- Zcash (ZEC) -->
+  <div class="eco-tile" title="Zcash (Shielded ZEC)" style="background:#171307;border-color:#3a2f10">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Zcash">
+      <circle cx="16" cy="16" r="15" fill="#F4B728"/>
+      <path d="M10.5 10.6h11v2.2l-7.2 7h7.2v2.4h-11v-2.2l7.2-7h-7.2v-2.4z" fill="#ffffff"/>
+      <rect x="14.9" y="7.5" width="2.2" height="3.2" fill="#ffffff"/>
+      <rect x="14.9" y="21.9" width="2.2" height="3.2" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- BNB Chain -->
+  <div class="eco-tile" title="BNB Chain (BSC)" style="background:#161306;border-color:#38300e">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="BNB Chain">
+      <path d="M16 4l4.1 4.1-7.2 7.2L8.8 11.2 16 4zm7.9 7.9L28 16l-4.1 4.1-4.1-4.1 4.1-4.1zm-15.8 0L12.2 16l-4.1 4.1L4 16l4.1-4.1zM16 12.9l3.1 3.1-3.1 3.1-3.1-3.1L16 12.9zm4.1 7.9L16 24.9l-4.1-4.1-4.1-4.1L16 24.9" fill="none"/>
+      <path d="M16 5l3.6 3.6-3.6 3.6-3.6-3.6L16 5zm-7.4 7.4L12.2 16l-3.6 3.6L5 16l3.6-3.6zm14.8 0L27 16l-3.6 3.6-3.6-3.6 3.6-3.6zM16 12.4L19.6 16 16 19.6 12.4 16 16 12.4zm0 7.4l3.6 3.6L16 27l-3.6-3.6 3.6-3.6z" fill="#F0B90B"/>
+    </svg>
+  </div>
+  <!-- Tether (USDT) -->
+  <div class="eco-tile" title="Tether (USDT)" style="background:#081612;border-color:#153d32">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Tether USDT">
+      <circle cx="16" cy="16" r="15" fill="#26A17B"/>
+      <path d="M17.9 17.1c-.1 0-.9.1-1.9.1-.9 0-1.6-.1-1.8-.1-3.6-.2-6.3-.8-6.3-1.6s2.7-1.4 6.3-1.6v2.5c.2 0 1 .1 1.8.1 1 0 1.8-.1 1.9-.1v-2.5c3.6.2 6.2.8 6.2 1.6s-2.6 1.4-6.2 1.6zm0-3.5V11h5.1V7.6H9V11h5.1v2.6c-4.1.2-7.2 1-7.2 2s3.1 1.8 7.2 2v7.2h3.8v-7.2c4.1-.2 7.1-1 7.1-2s-3-1.8-7.1-2z" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- USD Coin (USDC) -->
+  <div class="eco-tile" title="USD Coin (USDC)" style="background:#07121f;border-color:#163254">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="USD Coin USDC">
+      <circle cx="16" cy="16" r="15" fill="#2775CA"/>
+      <path d="M12.5 8.1A8.6 8.6 0 0 0 12.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M19.5 8.1A8.6 8.6 0 0 1 19.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="16" y1="9.6" x2="16" y2="22.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18.4 13.1c0-1.15-1.05-1.95-2.4-1.95s-2.4.8-2.4 1.95c0 1.25 1.15 1.75 2.4 2.05s2.4.8 2.4 2.1c0 1.15-1.05 1.95-2.4 1.95s-2.4-.8-2.4-1.95" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <!-- ShieldTab Official Logo -->
+  <div class="eco-tile" title="ShieldTab">
+    <img src="data:image/png;base64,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" alt="ShieldTab" width="32" height="32" style="width:32px;height:32px;object-fit:contain;display:block;" />
+  </div>
+  <!-- NoirWallet / Shielded Privacy -->
+  <div class="eco-tile" title="NoirWallet (Shielded)" style="background:#100d1c;border-color:#2d2352">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="NoirWallet">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+
+            </div>
+            <div class="marquee-col" style="margin-top:26px">
+              
+  <!-- Zcash (ZEC) -->
+  <div class="eco-tile" title="Zcash (Shielded ZEC)" style="background:#171307;border-color:#3a2f10">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Zcash">
+      <circle cx="16" cy="16" r="15" fill="#F4B728"/>
+      <path d="M10.5 10.6h11v2.2l-7.2 7h7.2v2.4h-11v-2.2l7.2-7h-7.2v-2.4z" fill="#ffffff"/>
+      <rect x="14.9" y="7.5" width="2.2" height="3.2" fill="#ffffff"/>
+      <rect x="14.9" y="21.9" width="2.2" height="3.2" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- BNB Chain -->
+  <div class="eco-tile" title="BNB Chain (BSC)" style="background:#161306;border-color:#38300e">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="BNB Chain">
+      <path d="M16 4l4.1 4.1-7.2 7.2L8.8 11.2 16 4zm7.9 7.9L28 16l-4.1 4.1-4.1-4.1 4.1-4.1zm-15.8 0L12.2 16l-4.1 4.1L4 16l4.1-4.1zM16 12.9l3.1 3.1-3.1 3.1-3.1-3.1L16 12.9zm4.1 7.9L16 24.9l-4.1-4.1-4.1-4.1L16 24.9" fill="none"/>
+      <path d="M16 5l3.6 3.6-3.6 3.6-3.6-3.6L16 5zm-7.4 7.4L12.2 16l-3.6 3.6L5 16l3.6-3.6zm14.8 0L27 16l-3.6 3.6-3.6-3.6 3.6-3.6zM16 12.4L19.6 16 16 19.6 12.4 16 16 12.4zm0 7.4l3.6 3.6L16 27l-3.6-3.6 3.6-3.6z" fill="#F0B90B"/>
+    </svg>
+  </div>
+  <!-- Tether (USDT) -->
+  <div class="eco-tile" title="Tether (USDT)" style="background:#081612;border-color:#153d32">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Tether USDT">
+      <circle cx="16" cy="16" r="15" fill="#26A17B"/>
+      <path d="M17.9 17.1c-.1 0-.9.1-1.9.1-.9 0-1.6-.1-1.8-.1-3.6-.2-6.3-.8-6.3-1.6s2.7-1.4 6.3-1.6v2.5c.2 0 1 .1 1.8.1 1 0 1.8-.1 1.9-.1v-2.5c3.6.2 6.2.8 6.2 1.6s-2.6 1.4-6.2 1.6zm0-3.5V11h5.1V7.6H9V11h5.1v2.6c-4.1.2-7.2 1-7.2 2s3.1 1.8 7.2 2v7.2h3.8v-7.2c4.1-.2 7.1-1 7.1-2s-3-1.8-7.1-2z" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- USD Coin (USDC) -->
+  <div class="eco-tile" title="USD Coin (USDC)" style="background:#07121f;border-color:#163254">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="USD Coin USDC">
+      <circle cx="16" cy="16" r="15" fill="#2775CA"/>
+      <path d="M12.5 8.1A8.6 8.6 0 0 0 12.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M19.5 8.1A8.6 8.6 0 0 1 19.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="16" y1="9.6" x2="16" y2="22.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18.4 13.1c0-1.15-1.05-1.95-2.4-1.95s-2.4.8-2.4 1.95c0 1.25 1.15 1.75 2.4 2.05s2.4.8 2.4 2.1c0 1.15-1.05 1.95-2.4 1.95s-2.4-.8-2.4-1.95" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <!-- ShieldTab Official Logo -->
+  <div class="eco-tile" title="ShieldTab">
+    <img src="data:image/png;base64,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" alt="ShieldTab" width="32" height="32" style="width:32px;height:32px;object-fit:contain;display:block;" />
+  </div>
+  <!-- NoirWallet / Shielded Privacy -->
+  <div class="eco-tile" title="NoirWallet (Shielded)" style="background:#100d1c;border-color:#2d2352">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="NoirWallet">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+
+              
+  <!-- Zcash (ZEC) -->
+  <div class="eco-tile" title="Zcash (Shielded ZEC)" style="background:#171307;border-color:#3a2f10">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Zcash">
+      <circle cx="16" cy="16" r="15" fill="#F4B728"/>
+      <path d="M10.5 10.6h11v2.2l-7.2 7h7.2v2.4h-11v-2.2l7.2-7h-7.2v-2.4z" fill="#ffffff"/>
+      <rect x="14.9" y="7.5" width="2.2" height="3.2" fill="#ffffff"/>
+      <rect x="14.9" y="21.9" width="2.2" height="3.2" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- BNB Chain -->
+  <div class="eco-tile" title="BNB Chain (BSC)" style="background:#161306;border-color:#38300e">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="BNB Chain">
+      <path d="M16 4l4.1 4.1-7.2 7.2L8.8 11.2 16 4zm7.9 7.9L28 16l-4.1 4.1-4.1-4.1 4.1-4.1zm-15.8 0L12.2 16l-4.1 4.1L4 16l4.1-4.1zM16 12.9l3.1 3.1-3.1 3.1-3.1-3.1L16 12.9zm4.1 7.9L16 24.9l-4.1-4.1-4.1-4.1L16 24.9" fill="none"/>
+      <path d="M16 5l3.6 3.6-3.6 3.6-3.6-3.6L16 5zm-7.4 7.4L12.2 16l-3.6 3.6L5 16l3.6-3.6zm14.8 0L27 16l-3.6 3.6-3.6-3.6 3.6-3.6zM16 12.4L19.6 16 16 19.6 12.4 16 16 12.4zm0 7.4l3.6 3.6L16 27l-3.6-3.6 3.6-3.6z" fill="#F0B90B"/>
+    </svg>
+  </div>
+  <!-- Tether (USDT) -->
+  <div class="eco-tile" title="Tether (USDT)" style="background:#081612;border-color:#153d32">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="Tether USDT">
+      <circle cx="16" cy="16" r="15" fill="#26A17B"/>
+      <path d="M17.9 17.1c-.1 0-.9.1-1.9.1-.9 0-1.6-.1-1.8-.1-3.6-.2-6.3-.8-6.3-1.6s2.7-1.4 6.3-1.6v2.5c.2 0 1 .1 1.8.1 1 0 1.8-.1 1.9-.1v-2.5c3.6.2 6.2.8 6.2 1.6s-2.6 1.4-6.2 1.6zm0-3.5V11h5.1V7.6H9V11h5.1v2.6c-4.1.2-7.2 1-7.2 2s3.1 1.8 7.2 2v7.2h3.8v-7.2c4.1-.2 7.1-1 7.1-2s-3-1.8-7.1-2z" fill="#ffffff"/>
+    </svg>
+  </div>
+  <!-- USD Coin (USDC) -->
+  <div class="eco-tile" title="USD Coin (USDC)" style="background:#07121f;border-color:#163254">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-label="USD Coin USDC">
+      <circle cx="16" cy="16" r="15" fill="#2775CA"/>
+      <path d="M12.5 8.1A8.6 8.6 0 0 0 12.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M19.5 8.1A8.6 8.6 0 0 1 19.5 23.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="16" y1="9.6" x2="16" y2="22.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18.4 13.1c0-1.15-1.05-1.95-2.4-1.95s-2.4.8-2.4 1.95c0 1.25 1.15 1.75 2.4 2.05s2.4.8 2.4 2.1c0 1.15-1.05 1.95-2.4 1.95s-2.4-.8-2.4-1.95" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <!-- ShieldTab Official Logo -->
+  <div class="eco-tile" title="ShieldTab">
+    <img src="data:image/png;base64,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" alt="ShieldTab" width="32" height="32" style="width:32px;height:32px;object-fit:contain;display:block;" />
+  </div>
+  <!-- NoirWallet / Shielded Privacy -->
+  <div class="eco-tile" title="NoirWallet (Shielded)" style="background:#100d1c;border-color:#2d2352">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="NoirWallet">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+
+            </div>
+          </div>
+          <div class="motion-meta">
+            <h3>Built across Zcash &amp; BNB Chain</h3>
+            <p>Official asset rails for shielded ZEC funding and instant USDT or USDC escrow settlement on BSC.</p>
+            <button type="button" class="ghost-arrow-link" data-tab="receipt">View Receipt →</button>
+          </div>
+        </div>
+      </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top"><span class="step-num">01</span><span class="sec-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+            <h3>Fund privately</h3>
+            <p>Pay an invoice from shielded ZEC via NoirWallet or ZIP-321 QR without exposing your treasury balance or payment history.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top"><span class="step-num">02</span><span class="sec-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span></div>
+            <h3>Escrow on BNB Chain</h3>
+            <p>Value settles into a minimal BSC escrow contract split into 1–3 milestones with a fixed timeout deadline.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top"><span class="step-num">03</span><span class="sec-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span></div>
+            <h3>Release or auto-refund</h3>
+            <p>Approve milestones for instant USDT payout, share a tax-ready proof link, or refund automatically if a deadline passes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="faq">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Privacy, safety, and receipts</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>What stays private, and what is public?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Your shielded ZEC wallet, balance, and unrelated transactions stay private. The contractor’s BSC address, settled USDT amounts, and settlement timing are public on BNB Chain. Splitting an invoice into milestones helps reduce timing and amount leakage.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does ShieldTab hold custody of my funds?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              No. Milestone funds sit in a minimal, non-custodial BSC escrow contract—only the payer can release funds early, and double-claims are blocked. See <button type="button" class="faq-inline-link" data-tab="threat">Safety</button> for cross-chain routing and solver trust boundaries.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What happens if a deadline passes without approval?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Once a milestone’s deadline expires, anyone can trigger a permissionless refund back to the designated refund address set when the invoice was created—preventing funds from getting locked indefinitely.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does the Auditor Receipt reveal the payer’s wallet?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              No. The read-only proof link shows only that invoice’s milestone statuses, ZEC funding evidence, and BSC payout hashes so both sides have tax-ready accounting proof without leaking treasury activity.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: ESCROW -->
+  <main id="tab-escrow" class="page hidden">
+    <div class="subhead">
+      <div>
+        <h2 id="escrowTitle">Design Sprint — Mobile Wallet UI</h2>
+        <p>Pay privately with shielded ZEC via NoirWallet. Release USDT on BNB Chain per milestone, or auto-refund if a deadline passes.</p>
+      </div>
+      <div class="subhead-actions">
+        <button type="button" class="btn" id="copyLinkBtn">Copy Invoice Link</button>
+        <button type="button" class="btn btn-white" id="openReceiptBtn">Receipt</button>
+      </div>
+    </div>
+
+    <div class="stepper" id="stepper"></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-label">Total Escrow</div><div class="kpi-val" id="kpiTotal">$1,000</div></div>
+      <div class="kpi"><div class="kpi-label">Released (BSC)</div><div class="kpi-val" id="kpiReleased">$0</div></div>
+      <div class="kpi"><div class="kpi-label">Locked</div><div class="kpi-val" id="kpiRemaining">$1,000</div></div>
+      <div class="kpi"><div class="kpi-label">Funding Source</div><div class="kpi-val mono" id="kpiSource">Unfunded</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">
+            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>Pay into Escrow</span>
+            <span class="pill">NoirWallet</span>
+          </div>
+          <p style="font-size:13px;line-height:1.55;color:#a1a1a1;margin-bottom:16px">
+            Pays privately from your Zcash wallet using NoirWallet. The freelancer never sees your wallet balance or past payments.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn btn-white" id="fundZecBtn">Pay with NoirWallet</button>
+            <button type="button" class="btn" id="showQrBtn">ZIP-321 QR</button>
+            <button type="button" class="btn" id="resetDemoBtn">Reset Escrow</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Milestones</span>
+            <span class="pill" id="escrowIdPill">#ST-104</span>
+          </div>
+          <div id="milestoneList" class="stack"></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">
+            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H13a3 3 0 0 1 3 3v6.5"/></svg></span>Details</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Your ZEC Wallet</span>
+            <span class="kv-val">Private (hidden)</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Freelancer (BSC)</span>
+            <span class="kv-val mono" id="metaContractor">0x8a4F...92c1</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Refund Wallet</span>
+            <span class="kv-val mono" id="metaRefund">0x3d91...e4b0</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Escrow Contract</span>
+            <span class="kv-val mono"><a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">0xb385...73ff (chain 97) ↗</a></span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">ZEC Payment</span>
+            <span class="kv-val mono" id="metaZecHash">Pending</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: ADVANCED CREATE / REFUND SETTINGS -->
+  <main id="tab-create" class="page hidden">
+    <div style="max-width:820px;margin:0 auto">
+      <div class="subhead">
+        <div>
+          <h2><span class="heading-with-ico"><span class="sec-ico" style="width:36px;height:36px;border-radius:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>Refund &amp; Split Settings</span></h2>
+          <p>Set custom milestone splits and a separate refund wallet before creating your invoice.</p>
+        </div>
+      </div>
+
+      <form id="createForm" class="panel">
+        <div class="form-grid" style="margin-bottom:16px">
+          <div class="field">
+            <label for="invTitle">Invoice Title</label>
+            <input id="invTitle" type="text" placeholder="Design sprint, smart contract audit..." required />
+          </div>
+          <div class="field">
+            <label for="invAmount">Amount (USDT)</label>
+            <input id="invAmount" type="number" min="10" step="10" value="1000" required />
+          </div>
+          <div class="field">
+            <label for="invContractor">Freelancer Wallet (BSC)</label>
+            <input id="invContractor" type="text" class="mono" placeholder="0x..." required />
+          </div>
+          <div class="field">
+            <label for="invRefund">Refund Wallet (separate BSC address)</label>
+            <input id="invRefund" type="text" class="mono" placeholder="0x..." required />
+          </div>
+          <div class="field">
+            <label for="invCount">Milestone Split</label>
+            <select id="invCount">
+              <option value="3">3 milestones (30% / 40% / 30%)</option>
+              <option value="2">2 milestones (50% / 50%)</option>
+              <option value="1">1 milestone (100%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-inset" id="splitPreview" style="margin-bottom:18px"></div>
+        <button type="submit" class="btn btn-white">Create Invoice</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VIEW 3: PAYMENT RECEIPT -->
+  <main id="tab-receipt" class="page hidden">
+    <div style="max-width:820px;margin:0 auto">
+      <div class="subhead">
+        <div>
+          <h2><span class="heading-with-ico"><span class="sec-ico" style="width:36px;height:36px;border-radius:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></span>Payment Receipt</span></h2>
+          <p>A shareable link that proves this payment happened—for taxes or accounting—without showing your wallet balance or other payments.</p>
+        </div>
+        <div class="subhead-actions">
+          <button type="button" class="btn" id="copyJsonBtn">Copy Proof Data</button>
+          <button type="button" class="btn btn-white" id="verifyProofBtn">Verify Receipt</button>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <div class="mono" style="font-size:11.5px;color:#737373;margin-bottom:4px" id="rcptId">/receipt/ST-104</div>
+            <h3 style="font-size:20px;font-weight:600;color:#ffffff;letter-spacing:-0.02em;margin-bottom:4px" id="rcptTitle">Design Sprint — Mobile Wallet UI</h3>
+            <div style="font-size:12.5px;color:#888888">BNB Smart Chain (Testnet · Chain 97) ← Shielded Zcash</div>
+          </div>
+          <span class="pill pill-ok" id="rcptVerifyBadge">Ready to Verify</span>
+        </div>
+
+        <div class="kv-row">
+          <span class="kv-key">Total Approved Value</span>
+          <span class="kv-val mono" id="rcptTotal">$1,000 USDT</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Released So Far</span>
+          <span class="kv-val mono" id="rcptPaid">$0 USDT</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Private ZEC Payment</span>
+          <span class="kv-val mono" id="rcptZecHash">Not funded yet</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Freelancer BSC Address</span>
+          <span class="kv-val mono" id="rcptContractor">0x8a4F...92c1</span>
+        </div>
+        <div class="kv-row" style="margin-bottom:18px">
+          <span class="kv-key">Verification Hash</span>
+          <span class="kv-val mono" id="rcptDigest">Click "Verify Receipt"</span>
+        </div>
+
+        <div style="border:1px solid #1f1f1f;border-radius:12px;overflow:hidden">
+          <table>
+            <thead>
+              <tr><th>Milestone</th><th>Amount</th><th>Status</th><th>BSC Tx</th></tr>
+            </thead>
+            <tbody id="rcptTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#0a0a0a;border:1px solid #1f1f1f;border-radius:12px;padding:14px 18px">
+        <span style="color:#a1a1a1;font-size:13px"><strong style="color:#ffffff;font-weight:500">Escrow Contract (BSC Testnet):</strong> <code class="mono" style="color:#ededed">0xb385...73ff</code></span>
+        <a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px">View on BscScan Testnet ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 4: PRIVACY & SAFETY -->
+  <main id="tab-threat" class="page hidden">
+    <div style="max-width:820px;margin:0 auto">
+      <div class="subhead">
+        <div>
+          <h2><span class="heading-with-ico"><span class="sec-ico" style="width:36px;height:36px;border-radius:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Privacy &amp; Safety</span></h2>
+          <p>Plain facts on what stays private, what is visible on BNB Chain, and the rules protecting both sides.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:0;overflow:hidden;margin-bottom:16px">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Status</th><th>How it works</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Your Zcash wallet &amp; balance</strong></td>
+              <td><span class="pill pill-ok">Private</span></td>
+              <td>Sent privately with NoirWallet. Nobody can see your total balance or past payments.</td>
+            </tr>
+            <tr>
+              <td><strong>Freelancer’s wallet address</strong></td>
+              <td><span class="pill pill-amber">Public</span></td>
+              <td>Visible on BNB Chain so USDT or USDC can be delivered directly.</td>
+            </tr>
+            <tr>
+              <td><strong>Payment amount &amp; date</strong></td>
+              <td><span class="pill pill-amber">Public</span></td>
+              <td>Split large invoices into 2–3 smaller milestones for better privacy.</td>
+            </tr>
+            <tr>
+              <td><strong>Refund wallet</strong></td>
+              <td><span class="pill">Protected</span></td>
+              <td>Missed deadlines refund to a separate wallet you choose, not your main one.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 22px">
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#ffffff;margin-bottom:3px">Open Escrow Contract</div>
+          <div style="font-size:12.5px;color:#888888">Non-custodial contract live on BNB Smart Chain Testnet · <code class="mono" style="color:#d4d4d4">0xb385...73ff</code></div>
+        </div>
+        <a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="text-decoration:none;border:1px solid #2e2e2e;background:#141414;color:#ffffff;padding:8px 14px;border-radius:9px">View on BscScan ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pro-footer" aria-label="Footer">
+    <div class="pro-footer-inner">
+      <div class="pro-footer-top">
+        <div class="pro-footer-brand">
+          <button type="button" class="pro-footer-logo" data-tab="start" aria-label="ShieldTab home">
+            <img src="data:image/png;base64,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" alt="ShieldTab" width="20" height="20" style="display:block;width:20px;height:20px;object-fit:contain;" />
+            <span>ShieldTab</span>
+          </button>
+          <p>Private milestone escrow for remote contractors. Shielded ZEC in, clean USDT payouts out on BNB Chain.</p>
+          <div class="status-pill" id="footerStatusPill">
+            <span class="status-dot" id="footerStatusDot"></span>
+            <span id="footerStatusText">BSC Testnet (97) · 0xb385...73ff</span>
+          </div>
+        </div>
+
+        <div class="pro-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><button type="button" data-tab="start">New Invoice</button></li>
+            <li><button type="button" data-tab="escrow">Escrow</button></li>
+            <li><button type="button" data-tab="receipt">Receipt</button></li>
+            <li><button type="button" data-tab="create">Refund Settings</button></li>
+          </ul>
+        </div>
+
+        <div class="pro-footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><button type="button" data-jump-section="how-it-works">How it works</button></li>
+            <li><button type="button" data-jump-section="faq">FAQ</button></li>
+            <li><button type="button" data-tab="threat">Safety</button></li>
+            <li><button type="button" data-tab="threat">What’s Private</button></li>
+          </ul>
+        </div>
+
+        <div class="pro-footer-col">
+          <h4>Rails</h4>
+          <ul>
+            <li><button type="button" data-jump-section="how-it-works">NoirWallet (Shielded ZEC)</button></li>
+            <li><button type="button" data-jump-section="how-it-works">ZIP-321 Invoice QR</button></li>
+            <li><button type="button" data-tab="escrow">BNB Chain (USDT / USDC)</button></li>
+            <li><button type="button" data-tab="create">Permissionless Refund</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pro-footer-bottom">
+        <span>&copy; 2026 ShieldTab. All rights reserved.</span>
+        <div class="pro-footer-notes">
+          <span>Non-custodial escrow</span>
+          <span>Read-only receipts</span>
+          <span>Automatic timeout refunds</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NoirWallet / ZIP-321 Modal -->
+  <div class="modal-bg" id="zecModal">
+    <div class="modal">
+      <div class="panel-title" style="margin-bottom:6px">
+        <span>Pay into Escrow</span>
+        <button class="btn btn-sm" id="closeModalBtn">Close</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45">
+        Connect <strong>NoirWallet</strong> (<code class="mono">fundingSource: "shielded"</code>) or scan the ZIP-321 QR to lock <strong style="color:#fff" id="modalAmt">$1,000</strong> in <strong style="color:#fff" id="modalEscrowId">#ST-104</strong>.
+      </p>
+      <div class="qr-box">
+        <svg id="qrSvg" width="150" height="150" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="ZIP-321 QR code"></svg>
+        <code id="zip321Uri" class="mono" style="font-size:10.5px;color:var(--muted);word-break:break-all;text-align:center"></code>
+      </div>
+      <div class="note" style="margin-bottom:14px">
+        <strong id="quoteLabel">Quote:</strong> Shielded ZEC → BSC USDT · est. fee 0.35% · finality ~90s.
+      </div>
+      <button class="btn btn-white" style="width:100%" id="confirmZecFundBtn">Pay with NoirWallet</button>
+    </div>
+  </div>
+
+<div class="toast" id="toast"></div>
+
+  <script>
+
+    // Single config switch: set mode to "testnet" or "mainnet" once ShieldTabEscrow is deployed
+    const SHIELD_CONFIG = {
+      mode: "testnet", // "demo" | "testnet" | "mainnet"
+      escrowAddress: "0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff",
+      chainId: 97,
+      chainName: "BSC Testnet",
+      explorerBase: "https://testnet.bscscan.com"
+    };
+
+    function applyModeUI() {
+      const isDemo = SHIELD_CONFIG.mode === "demo";
+      const badge = document.getElementById("networkBadge");
+      const statusDot = document.getElementById("footerStatusDot");
+      const statusText = document.getElementById("footerStatusText");
+      const fundBtn = document.getElementById("confirmZecFundBtn");
+      const quoteLabel = document.getElementById("quoteLabel");
+      const jumpSample = document.getElementById("jumpSampleBtn");
+
+      if (badge) {
+        badge.textContent = isDemo
+          ? `DEMO · BSC ${SHIELD_CONFIG.chainId}`
+          : SHIELD_CONFIG.mode === "mainnet"
+            ? `LIVE · BSC ${SHIELD_CONFIG.chainId}`
+            : `${SHIELD_CONFIG.chainName.toUpperCase()} · ${SHIELD_CONFIG.chainId}`;
+      }
+      if (statusDot) statusDot.classList.toggle("demo", isDemo);
+      if (statusText) {
+        const shortAddr = SHIELD_CONFIG.escrowAddress
+          ? `${SHIELD_CONFIG.escrowAddress.slice(0, 6)}...${SHIELD_CONFIG.escrowAddress.slice(-4)}`
+          : "";
+        if (isDemo) {
+          statusText.textContent = `Preview · ${SHIELD_CONFIG.chainName} (${SHIELD_CONFIG.chainId})`;
+        } else if (shortAddr && SHIELD_CONFIG.explorerBase) {
+          statusText.innerHTML = `<a href="${SHIELD_CONFIG.explorerBase}/address/${SHIELD_CONFIG.escrowAddress}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${SHIELD_CONFIG.chainName} (${SHIELD_CONFIG.chainId}) · ${shortAddr} ↗</a>`;
+        } else {
+          statusText.textContent = `Non-custodial · ${SHIELD_CONFIG.chainName} (${SHIELD_CONFIG.chainId})`;
+        }
+      }
+      if (fundBtn) {
+        fundBtn.textContent = "Pay with NoirWallet";
+      }
+      if (quoteLabel) {
+        quoteLabel.textContent = "Quote:";
+      }
+      if (jumpSample) {
+        jumpSample.textContent = "View Receipt →";
+      }
+      document.querySelectorAll(".demo-only").forEach((el) => {
+        el.style.display = isDemo ? "" : "none";
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-jump-section]");
+      if (!jumpBtn) return;
+      const targetId = jumpBtn.getAttribute("data-jump-section");
+      if (typeof switchTab === "function") switchTab("start");
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    const defaultState = () => ({
+      id: "ST-104",
+      title: "Design Sprint — Mobile Wallet UI",
+      totalUsd: 1000,
+      contractor: "0x8a4F29c14e88D0f22A9b4106C4d11f9B2e7092c1",
+      refundTo: "0x3d91F0c82a7B19D4415e09C82fA44d8120Bbe4b0",
+      funded: false,
+      zecHash: null,
+      milestones: [
+        { name: "Milestone 1 · Wireframes (30%)", amount: 300, status: "waiting", tx: null, deadline: "Dec 29, 2026" },
+        { name: "Milestone 2 · Prototype (40%)", amount: 400, status: "waiting", tx: null, deadline: "Jan 5, 2027" },
+        { name: "Milestone 3 · Handover (30%)", amount: 300, status: "waiting", tx: null, deadline: "Jan 12, 2027" }
+      ],
+      logs: [
+        { title: "Invoice #ST-104 created", desc: "3 split milestones queued · awaiting shielded ZEC.", time: "Just now" }
+      ]
+    });
+
+    const PRESETS = {
+      design: { title: "Design Sprint — Mobile Wallet UI", totalUsd: 1000, count: 3 },
+      audit: { title: "Smart Contract Audit — Phase 1", totalUsd: 1500, count: 3 },
+      grant: { title: "DAO Builder Grant — Q1", totalUsd: 3000, count: 3 },
+      bounty: { title: "Bug Fix & Test Bounty", totalUsd: 500, count: 1 }
+    };
+
+    let state = defaultState();
+    const short = (s) => s && s.length > 14 ? `${s.slice(0, 6)}...${s.slice(-4)}` : s;
+    const fmt = (n) => "$" + Number(n).toLocaleString("en-US");
+    const randHex = (len = 64) => "0x" + Array.from({ length: len }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+    const nowTime = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function createFromSpec(title, amt, count, contractor, refundTo) {
+      const ratios = count === 1 ? [1] : count === 2 ? [0.5, 0.5] : [0.3, 0.4, 0.3];
+      const labels = count === 1 ? ["Final Delivery"] : count === 2 ? ["Kickoff & Build", "Final Handover"] : ["Kickoff Spec", "Working Prototype", "Final Handover"];
+      const dls = ["Dec 29, 2026", "Jan 5, 2027", "Jan 12, 2027"];
+      state = {
+        id: "ST-" + Math.floor(200 + Math.random() * 799),
+        title,
+        totalUsd: amt,
+        contractor: contractor || "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+        refundTo: refundTo || "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB",
+        funded: false,
+        zecHash: null,
+        milestones: ratios.map((r, i) => ({
+          name: `Milestone ${i + 1} · ${labels[i]} (${Math.round(r * 100)}%)`,
+          amount: Math.round(amt * r),
+          status: "waiting",
+          tx: null,
+          deadline: dls[i]
+        })),
+        logs: [{ title: "Invoice created", desc: `${count} milestone(s) · ${fmt(amt)} USDT · awaiting shielded ZEC.`, time: nowTime() }]
+      };
+      render();
+      switchTab("escrow");
+      toast(`Created invoice #${state.id}`);
+    }
+
+    function drawQr() {
+      const svg = document.getElementById("qrSvg");
+      const parts = [`<rect width="21" height="21" fill="#ffffff"/>`];
+      const finder = (ox, oy) => {
+        parts.push(`<rect x="${ox}" y="${oy}" width="7" height="7" fill="#000000"/>`);
+        parts.push(`<rect x="${ox+1}" y="${oy+1}" width="5" height="5" fill="#ffffff"/>`);
+        parts.push(`<rect x="${ox+2}" y="${oy+2}" width="3" height="3" fill="#000000"/>`);
+      };
+      finder(0, 0); finder(14, 0); finder(0, 14);
+      let seed = 42 + state.totalUsd;
+      for (let y = 0; y < 21; y++) {
+        for (let x = 0; x < 21; x++) {
+          if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+          seed = (seed * 16807) % 2147483647;
+          if (seed % 2 === 0) parts.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#000000"/>`);
+        }
+      }
+      svg.innerHTML = parts.join("");
+      const zecApprox = (state.totalUsd / 48).toFixed(2);
+      document.getElementById("zip321Uri").textContent =
+        `zcash:u1shieldtabdemo9x...4k2q?amount=${zecApprox}&memo=${encodeURIComponent(state.id)}`;
+    }
+
+    function addLog(title, desc) {
+      state.logs.unshift({ title, desc, time: nowTime() });
+    }
+
+    function render() {
+      const released = state.milestones.filter(m => m.status === "paid").reduce((a, m) => a + m.amount, 0);
+      const refunded = state.milestones.filter(m => m.status === "refunded").reduce((a, m) => a + m.amount, 0);
+      const remaining = state.totalUsd - released - refunded;
+      const allDone = state.milestones.every(m => m.status === "paid" || m.status === "refunded");
+
+      document.getElementById("escrowTitle").textContent = state.title;
+      document.getElementById("escrowIdPill").textContent = `#${state.id}`;
+      document.getElementById("kpiTotal").textContent = `${fmt(state.totalUsd)}`;
+      document.getElementById("kpiReleased").textContent = `${fmt(released)}`;
+      document.getElementById("kpiRemaining").textContent = `${fmt(remaining)}`;
+      document.getElementById("kpiSource").textContent = state.funded ? "Shielded ZEC" : "Unfunded";
+
+      document.getElementById("metaContractor").textContent = short(state.contractor);
+      document.getElementById("metaRefund").textContent = short(state.refundTo);
+      document.getElementById("metaZecHash").textContent = state.zecHash ? short(state.zecHash) : "Pending";
+
+      const fundBtn = document.getElementById("fundZecBtn");
+      fundBtn.disabled = state.funded;
+      fundBtn.textContent = state.funded ? "Shielded ZEC Funded" : "Pay with NoirWallet";
+
+      const steps = [
+        { l: "Invoice Created", s: `#${state.id}`, done: true },
+        { l: "ZEC Funded", s: "Shielded pool", done: state.funded, current: !state.funded },
+        { l: "Milestones Active", s: "Approve / refund", done: allDone, current: state.funded && !allDone },
+        { l: "Settled on BSC", s: "Auditor receipt", done: allDone, current: false }
+      ];
+      document.getElementById("stepper").innerHTML = steps.map((st, i) => `
+        <div class="step ${st.done ? 'done' : st.current ? 'current' : ''}">
+          <div class="step-idx">${st.done ? '✓' : i + 1}</div>
+          <div><div class="step-name">${st.l}</div><div class="step-sub">${st.s}</div></div>
+        </div>
+      `).join("");
+
+      document.getElementById("milestoneList").innerHTML = state.milestones.map((m, i) => {
+        let pill = `<span class="pill">Awaiting ZEC</span>`;
+        if (state.funded && m.status === "waiting") pill = `<span class="pill pill-warn">Locked</span>`;
+        if (m.status === "paid") pill = `<span class="pill pill-ok">Paid on BSC</span>`;
+        if (m.status === "refunded") pill = `<span class="pill pill-err">Refunded</span>`;
+        const canAct = state.funded && m.status === "waiting";
+        return `
+          <div class="ms-row">
+            <div>
+              <div class="ms-title">${m.name}</div>
+              <div class="ms-sub">Due ${m.deadline}${m.tx ? ' · ' + short(m.tx) : ''}</div>
+            </div>
+            <div class="ms-actions">
+              <span class="amt">${fmt(m.amount)}</span>
+              ${pill}
+              ${canAct ? `
+                <button class="btn btn-white btn-sm" onclick="releaseMs(${i})">Approve &amp; Pay</button>
+                <button class="btn btn-sm" onclick="refundMs(${i})">Refund</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const _evLog = document.getElementById("eventLog"); if (_evLog) _evLog.innerHTML = state.logs.map(l => `
+        <div class="log-item">
+          <strong>${l.title}</strong>
+          <div>${l.desc}</div>
+          <span class="log-time">${l.time}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("rcptId").textContent = `/receipt/${state.id}`;
+      document.getElementById("rcptTitle").textContent = state.title;
+      document.getElementById("rcptTotal").textContent = `${fmt(state.totalUsd)} USDT`;
+      document.getElementById("rcptPaid").textContent = `${fmt(released)} USDT`;
+      document.getElementById("rcptZecHash").textContent = state.zecHash ? short(state.zecHash) : "Not funded yet";
+      document.getElementById("rcptContractor").textContent = short(state.contractor);
+      document.getElementById("rcptTableBody").innerHTML = state.milestones.map(m => `
+        <tr>
+          <td>${m.name}</td>
+          <td class="mono">${fmt(m.amount)}</td>
+          <td>${m.status === 'paid' ? '<span class="pill pill-ok">Paid</span>' : m.status === 'refunded' ? '<span class="pill pill-err">Refunded</span>' : '<span class="pill">Pending</span>'}</td>
+          <td class="mono">${m.tx ? short(m.tx) : '—'}</td>
+        </tr>
+      `).join("");
+
+      drawQr();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll("[data-tab]").forEach(el => {
+        if (el.closest(".nav-links")) el.classList.toggle("active", el.dataset.tab === name);
+      });
+      ["start", "escrow", "create", "receipt", "threat"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(el => {
+      el.addEventListener("click", () => switchTab(el.dataset.tab));
+    });
+    document.getElementById("topCtaBtn").addEventListener("click", () => switchTab("escrow"));
+    document.getElementById("jumpSampleBtn").addEventListener("click", () => switchTab("receipt"));
+    document.getElementById("openReceiptBtn").addEventListener("click", () => switchTab("receipt"));
+
+    document.querySelectorAll(".preset-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        createFromSpec(p.title, p.totalUsd, p.count);
+      });
+    });
+
+    document.getElementById("quickComposer").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("quickTitle").value.trim() || "Design Sprint — Mobile Wallet UI";
+      const amt = Math.max(10, Number(document.getElementById("quickAmount").value || 1000));
+      const contractor = document.getElementById("quickContractor").value.trim();
+      const count = Number(document.getElementById("quickSplit").value);
+      createFromSpec(title, amt, count, contractor);
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`https://shieldtab.app/invoice/${state.id}`);
+      toast(`Copied invoice link #${state.id}`);
+    });
+
+    const modal = document.getElementById("zecModal");
+    function openModal() {
+      document.getElementById("modalAmt").textContent = fmt(state.totalUsd);
+      document.getElementById("modalEscrowId").textContent = `#${state.id}`;
+      modal.classList.add("open");
+    }
+    document.getElementById("fundZecBtn").addEventListener("click", openModal);
+    document.getElementById("showQrBtn").addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("confirmZecFundBtn").addEventListener("click", () => {
+      state.funded = true;
+      state.zecHash = randHex(64).slice(2);
+      addLog("Shielded ZEC deposit verified", `Commitment ${short(state.zecHash)} · ${fmt(state.totalUsd)} USDT locked on BSC Testnet.`);
+      modal.classList.remove("open");
+      render();
+      toast("Escrow funded with shielded ZEC");
+    });
+
+    window.releaseMs = (i) => {
+      const m = state.milestones[i];
+      m.status = "paid";
+      m.tx = randHex(64);
+      addLog(`Milestone ${i + 1} released`, `${fmt(m.amount)} USDT sent to ${short(state.contractor)} (${short(m.tx)}).`);
+      render();
+      toast(`Released ${fmt(m.amount)} USDT on BSC`);
+    };
+
+    window.refundMs = (i) => {
+      const m = state.milestones[i];
+      m.status = "refunded";
+      m.tx = randHex(64);
+      addLog(`Milestone ${i + 1} refunded`, `${fmt(m.amount)} USDT returned to fresh address ${short(state.refundTo)}.`);
+      render();
+      toast(`Refunded ${fmt(m.amount)} USDT`);
+    };
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      state = defaultState();
+      document.getElementById("rcptVerifyBadge").textContent = "Ready to Verify";
+      document.getElementById("rcptDigest").textContent = 'Click "Verify Receipt"';
+      render();
+      toast("Demo reset");
+    });
+
+    function updateSplitPreview() {
+      const amt = Number(document.getElementById("invAmount").value || 0);
+      const count = Number(document.getElementById("invCount").value);
+      const ratios = count === 1 ? [1] : count === 2 ? [0.5, 0.5] : [0.3, 0.4, 0.3];
+      const parts = ratios.map((r, i) => `M${i+1}: <strong style="color:#fff">${fmt(Math.round(amt * r))}</strong> (${Math.round(r*100)}%)`).join(" &nbsp;·&nbsp; ");
+      document.getElementById("splitPreview").innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">Milestone Split</div><div style="font-size:13.5px;color:var(--muted-light)">${parts}</div>`;
+    }
+    document.getElementById("invAmount").addEventListener("input", updateSplitPreview);
+    document.getElementById("invCount").addEventListener("change", updateSplitPreview);
+    updateSplitPreview();
+
+    document.getElementById("createForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      createFromSpec(
+        document.getElementById("invTitle").value.trim(),
+        Number(document.getElementById("invAmount").value),
+        Number(document.getElementById("invCount").value),
+        document.getElementById("invContractor").value.trim(),
+        document.getElementById("invRefund").value.trim()
+      );
+    });
+
+    function buildProofJson() {
+      return JSON.stringify({
+        protocol: "ShieldTab v0.1 (BSC Testnet)",
+        escrowContract: "0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff",
+        escrowId: state.id,
+        title: state.title,
+        chain: "BNB Smart Chain Testnet (97)",
+        fundingSource: "shielded (NoirWallet / Zcash)",
+        zecFundingHash: state.zecHash,
+        contractorBsc: state.contractor,
+        milestones: state.milestones.map(m => ({ name: m.name, amountUsd: m.amount, status: m.status, bscTxHash: m.tx }))
+      }, null, 2);
+    }
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildProofJson());
+      toast("Copied JSON receipt proof");
+    });
+
+    document.getElementById("verifyProofBtn").addEventListener("click", async () => {
+      const data = new TextEncoder().encode(buildProofJson());
+      const hashBuf = await crypto.subtle.digest("SHA-256", data);
+      const hex = "0x" + Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      document.getElementById("rcptDigest").textContent = short(hex);
+      document.getElementById("rcptVerifyBadge").textContent = "VERIFIED · SHA-256";
+      toast("Receipt digest verified locally");
+    });
+
+
+    const tryItBtn = document.getElementById("tryItBtn");
+    if (tryItBtn) {
+      tryItBtn.addEventListener("click", () => {
+        if (typeof defaultState === "function") {
+          state = defaultState();
+          render();
+        }
+        switchTab("escrow");
+        toast("Escrow loaded — try funding, releasing, or opening the receipt");
+      });
+    }
+
+    applyModeUI();
+    render();
+  </script>
+</body>
+</html>

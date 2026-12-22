@@ -1,0 +1,19 @@
+{
+  "name": "shieldtab",
+  "version": "0.1.0",
+  "description": "Private milestone-escrow and verifiable receipt rail: shielded ZEC in via NoirWallet, USDT/USDC out on BNB Chain.",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:bsc-testnet": "hardhat run scripts/deploy.ts --network bscTestnet",
+    "preview": "python3 -m http.server 3000 --directory web"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "hardhat": "^2.22.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}
