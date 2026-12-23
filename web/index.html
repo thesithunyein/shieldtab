@@ -1562,9 +1562,23 @@
         </div>
       </div>
 
-      <div class="note" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#0a0a0a;border:1px solid #1f1f1f;border-radius:12px;padding:14px 18px">
-        <span style="color:#a1a1a1;font-size:13px"><strong style="color:#ffffff;font-weight:500">Escrow Contract (BSC Testnet):</strong> <code class="mono" style="color:#ededed">0xb385...73ff</code></span>
-        <a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px">View on BscScan Testnet ↗</a>
+      <div class="panel" style="margin-top:16px;padding:18px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <span style="font-size:13px;font-weight:600;color:#ffffff">Verified BSC Testnet Evidence</span>
+          <span class="pill pill-ok">Escrow #1 · Confirmed</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Escrow Contract</span>
+          <span class="kv-val mono"><a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">0xb385...73ff ↗</a></span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Create Escrow Tx</span>
+          <span class="kv-val mono"><a href="https://testnet.bscscan.com/tx/0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">0x5e7ef8...e37c57 ↗</a></span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Milestone 1 Payout (300 mUSDT)</span>
+          <span class="kv-val mono"><a href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">0x91f2c9...36bdf1 ↗</a></span>
+        </div>
       </div>
     </div>
   </main>
@@ -2050,6 +2064,9 @@
       return JSON.stringify({
         protocol: "ShieldTab v0.1 (BSC Testnet)",
         escrowContract: "0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff",
+        escrowId: 1,
+        createEscrowTx: "0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57",
+        milestone1PayoutTx: "0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1",
         escrowId: state.id,
         title: state.title,
         chain: "BNB Smart Chain Testnet (97)",

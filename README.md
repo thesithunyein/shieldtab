@@ -34,3 +34,12 @@ See `THREAT_MODEL.md` for honest privacy and trust boundaries.
 - **ShieldTabEscrow:** `0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff`
 - **Explorer:** https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff
 - **Tests:** 5 passing (`npm test`)
+
+## Verifiable On-Chain Evidence (BSC Testnet · Chain 97)
+| Item | Address / Hash |
+| :--- | :--- |
+| **ShieldTabEscrow Contract** | [0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff](https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff) |
+| **Mock USDT (mUSDT, 6 dec)** | [0x1EC1C7B9a573159E401122189CCf3CacB9fBED2d](https://testnet.bscscan.com/address/0x1EC1C7B9a573159E401122189CCf3CacB9fBED2d) |
+| **Escrow #1 Created (`createEscrow`)** | [0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57](https://testnet.bscscan.com/tx/0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57) |
+| **Milestone 1 Released (300 mUSDT)** | [0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1](https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1) |
+| **Shielded ZEC Tx (NoirWallet)** | *Pending — attach via `attachZecProof(1, bytes32)`* |
