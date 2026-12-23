@@ -75,7 +75,7 @@ flowchart TD
         P["Payer · NoirWallet / ZIP-321"] --> SP["Shielded Pool (UA)"]
     end
 
-    subgraph BSC["BNB Smart Chain (Escrow)"]
+    subgraph BSC["BNB Smart Chain"]
         EC["ShieldTabEscrow.sol"]
         C["Contractor (USDT)"]
         R["Fresh refundTo"]
@@ -85,7 +85,7 @@ flowchart TD
 
     REC["Payment Receipt"]
 
-    SP -- "attachZecProof(txid)" --> EC
+    SP -- "ZEC txid proof" --> EC
     EC --> REC
     SP -. "txid ref" .-> REC
 ```
