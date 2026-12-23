@@ -1022,6 +1022,182 @@
       }
       .kv-val { text-align: left; }
     }
+  
+    /* === FRAMER HAIRLINE BENTO SHOWCASE === */
+    .framer-split {
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      border: 1px solid #181818; border-radius: 16px;
+      background: #050505; overflow: hidden; margin-top: 28px;
+    }
+    .framer-split-cell {
+      padding: 28px 28px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 285px; position: relative;
+    }
+    .framer-split-cell + .framer-split-cell { border-left: 1px solid #181818; }
+    .framer-metric-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .framer-metric-title { font-size: 14px; font-weight: 500; color: #ededed; letter-spacing: -0.01em; }
+    .framer-good-badge {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.28); background: rgba(74, 222, 128, 0.06);
+      padding: 3px 7px; border-radius: 5px;
+    }
+    .framer-bar-row { margin-bottom: 18px; }
+    .framer-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 7px; }
+    .framer-bar-label { color: #a1a1a1; }
+    .framer-bar-val { color: #3898ff; font-family: var(--mono); font-size: 12px; }
+    .framer-bar-track { height: 6px; background: #141414; border-radius: 999px; overflow: hidden; }
+    .framer-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1b72e8, #3898ff); }
+    .framer-cell-link {
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 500; color: #ffffff; text-decoration: none;
+      background: none; border: 0; padding: 0; cursor: pointer; align-self: flex-start;
+    }
+    .framer-cell-link:hover { color: #a1a1a1; }
+    .framer-stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px;
+    }
+    .framer-stat-lbl { font-size: 11px; color: #737373; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+    .framer-stat-dot { width: 5px; height: 5px; border-radius: 999px; background: #3898ff; display: inline-block; }
+    .framer-stat-num { font-size: 18px; font-weight: 600; color: #ffffff; letter-spacing: -0.02em; }
+    .framer-chart-wrap { position: relative; height: 138px; margin: 4px -6px 0; }
+    .framer-tooltip {
+      position: absolute; right: 12px; top: 8px;
+      background: rgba(12, 12, 12, 0.92); border: 1px solid #262626;
+      border-radius: 10px; padding: 10px 12px; font-size: 11px; min-width: 165px;
+      backdrop-filter: blur(8px);
+    }
+    .framer-tooltip-date { color: #a1a1a1; margin-bottom: 6px; font-weight: 500; }
+    .framer-tooltip-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 3px; color: #d4d4d4; }
+
+    /* Framer 4x2 hairline audience grid */
+    .framer-built-sec { margin-top: 72px; }
+    .framer-built-title {
+      font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -0.035em;
+      line-height: 1.08; color: #ffffff; margin-bottom: 28px; max-width: 460px;
+    }
+    .framer-grid-8 {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #181818; border-radius: 16px; overflow: hidden; background: #000000;
+    }
+    .framer-grid-item {
+      padding: 24px 22px; border-right: 1px solid #181818; border-bottom: 1px solid #181818;
+      transition: background 0.16s ease;
+    }
+    .framer-grid-item:hover { background: #080808; }
+    .framer-grid-item:nth-child(4n) { border-right: 0; }
+    .framer-grid-item:nth-child(n+5) { border-bottom: 0; }
+    .framer-grid-ico { color: #d4d4d4; margin-bottom: 26px; display: block; }
+    .framer-grid-name { font-size: 14px; font-weight: 500; color: #ffffff; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .framer-grid-desc { font-size: 12.5px; line-height: 1.5; color: #7a7a7a; }
+
+    /* Make How it works / FAQ always cleanly spaced & visible */
+    #how-it-works, #faq { scroll-margin-top: 76px; }
+
+    @media (max-width: 900px) {
+      .framer-split { grid-template-columns: 1fr; }
+      .framer-split-cell + .framer-split-cell { border-left: 0; border-top: 1px solid #181818; }
+      .framer-grid-8 { grid-template-columns: repeat(2, 1fr); }
+      .framer-grid-item:nth-child(4n) { border-right: 1px solid #181818; }
+      .framer-grid-item:nth-child(2n) { border-right: 0; }
+      .framer-grid-item:nth-child(n+5) { border-bottom: 1px solid #181818; }
+      .framer-grid-item:nth-child(n+7) { border-bottom: 0; }
+    }
+    @media (max-width: 560px) {
+      .framer-grid-8 { grid-template-columns: 1fr; }
+      .framer-grid-item { border-right: 0 !important; border-bottom: 1px solid #181818 !important; }
+      .framer-grid-item:last-child { border-bottom: 0 !important; }
+      .framer-stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+  
+    /* === FRAMER FINAL POLISH === */
+    ::selection { background: #ffffff; color: #000000; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(255, 255, 255, 0.045), transparent 70%),
+        #000000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .topbar {
+      background: rgba(0, 0, 0, 0.78) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+    .nav-links button {
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .nav-links button:hover { color: #ffffff; }
+    .hero h1, .section-title, .framer-built-title {
+      letter-spacing: -0.04em;
+    }
+    .kpi-val, .amt, .mono, .framer-stat-num, .framer-bar-val, td.mono {
+      font-variant-numeric: tabular-nums;
+    }
+    .panel {
+      border-color: #191919;
+      transition: border-color 0.2s ease;
+    }
+    .panel:hover { border-color: #242424; }
+    .btn {
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn-white:hover:not(:disabled) { background: #e8e8e8; }
+    .framer-split {
+      transition: border-color 0.2s ease;
+      box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.9);
+    }
+    .framer-split:hover { border-color: #262626; }
+    @keyframes stBarGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .framer-bar-fill {
+      transform-origin: left center;
+      animation: stBarGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes stPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .framer-stat-dot {
+      box-shadow: 0 0 8px rgba(56, 152, 255, 0.65);
+      animation: stPulseDot 2.2s ease-in-out infinite;
+    }
+    .framer-tooltip {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .framer-grid-ico {
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .framer-grid-item:hover .framer-grid-ico {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .faq-item {
+      border-color: #181818;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .faq-item[open] {
+      border-color: #262626;
+      background: #060606;
+    }
+    details.subtle-drawer > summary span:last-child {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    details.subtle-drawer[open] > summary span:last-child {
+      transform: rotate(180deg);
+    }
+    .escrow-shell .stack { gap: 18px !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .framer-bar-fill, .framer-stat-dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -1033,9 +1209,11 @@
       </button>
       <nav class="nav-links" aria-label="Primary">
         <button data-tab="start" class="active">New Invoice</button>
+        <button type="button" data-scroll="how-it-works">How it works</button>
         <button data-tab="escrow">Escrow</button>
         <button data-tab="receipt">Receipt</button>
         <button data-tab="threat">Safety</button>
+        <button type="button" data-scroll="faq">FAQ</button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -1419,6 +1597,132 @@
         </div>
       </div>
 
+      <div class="framer-split" aria-label="Live cross-chain settlement overview">
+        <div class="framer-split-cell">
+          <div>
+            <div class="framer-metric-head">
+              <span class="framer-metric-title">Settlement Proof</span>
+              <span class="framer-good-badge">Confirmed</span>
+            </div>
+            <div class="framer-bar-row">
+              <div class="framer-bar-top">
+                <span class="framer-bar-label">Shielded ZEC Pool</span>
+                <span class="framer-bar-val">Block 4,767,255</span>
+              </div>
+              <div class="framer-bar-track"><div class="framer-bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="framer-bar-row">
+              <div class="framer-bar-top">
+                <span class="framer-bar-label">On-Chain Proof (attachZecProof)</span>
+                <span class="framer-bar-val">0.1 gwei</span>
+              </div>
+              <div class="framer-bar-track"><div class="framer-bar-fill" style="width:82%"></div></div>
+            </div>
+            <div class="framer-bar-row">
+              <div class="framer-bar-top">
+                <span class="framer-bar-label">Milestone 1 Payout (mUSDT)</span>
+                <span class="framer-bar-val">300 / 1,000</span>
+              </div>
+              <div class="framer-bar-track"><div class="framer-bar-fill" style="width:30%"></div></div>
+            </div>
+          </div>
+          <button type="button" class="framer-cell-link" data-tab="escrow">Escrow &rarr;</button>
+        </div>
+
+        <div class="framer-split-cell">
+          <div>
+            <div class="framer-metric-head" style="margin-bottom:16px">
+              <span class="framer-metric-title">Cross-Chain Activity</span>
+              <span style="font-size:11px;color:#737373;font-family:var(--mono)">BSC Testnet · 97</span>
+            </div>
+            <div class="framer-stat-row">
+              <div>
+                <div class="framer-stat-lbl"><span class="framer-stat-dot"></span>Escrow #1</div>
+                <div class="framer-stat-num">1 TAZ</div>
+              </div>
+              <div>
+                <div class="framer-stat-lbl">Released</div>
+                <div class="framer-stat-num">$300</div>
+              </div>
+              <div>
+                <div class="framer-stat-lbl">Locked</div>
+                <div class="framer-stat-num">$700</div>
+              </div>
+            </div>
+            <div class="framer-chart-wrap">
+              <svg viewBox="0 0 440 120" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="stPurpleGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="stBlueGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3898ff" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#3898ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,98 L44,82 L88,88 L132,58 L176,68 L220,44 L264,52 L308,34 L352,48 L396,30 L440,36 L440,120 L0,120 Z" fill="url(#stPurpleGrad)"/>
+                <path d="M0,98 L44,82 L88,88 L132,58 L176,68 L220,44 L264,52 L308,34 L352,48 L396,30 L440,36" fill="none" stroke="#8b5cf6" stroke-width="1.6"/>
+                <path d="M0,108 L44,96 L88,104 L132,84 L176,92 L220,76 L264,86 L308,64 L352,78 L396,72 L440,68 L440,120 L0,120 Z" fill="url(#stBlueGrad)"/>
+                <path d="M0,108 L44,96 L88,104 L132,84 L176,92 L220,76 L264,86 L308,64 L352,78 L396,72 L440,68" fill="none" stroke="#3898ff" stroke-width="1.5"/>
+              </svg>
+              <div class="framer-tooltip">
+                <div class="framer-tooltip-date">Escrow #1 · Dec 2026</div>
+                <div class="framer-tooltip-row"><span style="color:#a78bfa">&#9679; Proof Bound</span><span class="mono">0x6769df</span></div>
+                <div class="framer-tooltip-row"><span style="color:#3898ff">&#9679; M1 Payout</span><span class="mono">300 mUSDT</span></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="framer-cell-link" data-tab="receipt">Receipt &rarr;</button>
+        </div>
+      </div>
+
+      <section class="framer-built-sec" aria-label="Who ShieldTab is built for">
+        <h2 class="framer-built-title">Built for everyone who pays on-chain</h2>
+        <div class="framer-grid-8">
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <div class="framer-grid-name">Freelancers</div>
+            <div class="framer-grid-desc">Get paid in USDT on BNB Chain without exposing client treasuries.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            <div class="framer-grid-name">Founders</div>
+            <div class="framer-grid-desc">Keep runway and vendor rates private while paying global teams.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="framer-grid-name">Remote teams</div>
+            <div class="framer-grid-desc">Split sprints into uneven milestones with deadline refunds built in.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="framer-grid-name">Security auditors</div>
+            <div class="framer-grid-desc">Bind shielded funding hashes on-chain before starting code review.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div class="framer-grid-name">Builders</div>
+            <div class="framer-grid-desc">Use the open Solidity escrow contract and browser adapter directly.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <div class="framer-grid-name">DAOs</div>
+            <div class="framer-grid-desc">Approve contributor payouts per deliverable with zero public leak.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <div class="framer-grid-name">Agencies</div>
+            <div class="framer-grid-desc">Issue one shareable link per sprint with clear paid/locked status.</div>
+          </div>
+          <div class="framer-grid-item">
+            <svg class="framer-grid-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div class="framer-grid-name">Accountants</div>
+            <div class="framer-grid-desc">Verify SHA-256 tax receipts without viewing private wallet history.</div>
+          </div>
+        </div>
+      </section>
+
       <div id="faq">
         <div class="section-eyebrow">FAQ</div>
         <h2 class="section-title">Privacy, safety, and receipts</h2>
@@ -1494,7 +1798,7 @@
             <span class="pill" id="fundingCardBadge">NoirWallet</span>
           </div>
 
-          <div id="liveProofStrip" style="background:#0d1410;border:1px solid #1d3526;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:#b8e5c8">
+          <div id="liveProofStrip" style="background:rgba(16,32,24,0.45);border:1px solid rgba(126,226,168,0.2);border-radius:10px;padding:11px 14px;font-size:12.5px;line-height:1.5;color:#b8e5c8">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
               <span><strong style="color:#7ee2a8">Shielded Pool Confirmed</strong> · 1 TAZ · Block 4,767,255</span>
               <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#7ee2a8;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify live RPC</button>
@@ -2568,6 +2872,26 @@
         });
       });
     })();
+
+
+    // Top nav smooth scroll links (How it works, FAQ)
+    document.querySelectorAll("[data-scroll]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-scroll");
+        if (typeof switchTab === "function") switchTab("start");
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
+      });
+    });
+
+    // Also wire Framer split cell tab links
+    document.querySelectorAll(".framer-cell-link[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (typeof switchTab === "function") switchTab(btn.getAttribute("data-tab"));
+      });
+    });
 
   </script>
 </body>
