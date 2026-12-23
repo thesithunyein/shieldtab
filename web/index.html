@@ -945,6 +945,40 @@
       align-items: center;
       gap: 10px;
     }
+
+    /* CLEAN KEY-VALUE ROW ALIGNMENT (ESCROW DETAILS + RECEIPT) */
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid #161616;
+      font-size: 13px;
+    }
+    .kv-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 2px;
+    }
+    .kv-key {
+      color: #888888;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .kv-val {
+      color: #ededed;
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+    @media (max-width: 520px) {
+      .kv-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .kv-val { text-align: left; }
+    }
   </style>
 </head>
 <body>
