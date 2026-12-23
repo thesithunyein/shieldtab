@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./web/logo.png" alt="ShieldTab Logo" width="88" height="88" />
+  <img src="./web/logo-readme.png" alt="ShieldTab Logo" width="84" height="84" />
 </p>
 
 <h1 align="center">ShieldTab</h1>
@@ -70,53 +70,45 @@ Every required artifact and on-chain hash is verified and linked below:
 ## Architecture & Flow Diagram
 
 ```mermaid
-flowchart LR
-    subgraph ZEC["Zcash Network (Private Funding)"]
-        P["Payer Wallet (NoirWallet / ZIP-321)"]
-        SP["Shielded Pool (Unified Address)"]
-        P -- "Shielded ZEC tx (txid)" --> SP
+flowchart TD
+    subgraph ZEC["Zcash (Private)"]
+        P["Payer · NoirWallet / ZIP-321"] --> SP["Shielded Pool (UA)"]
     end
 
-    subgraph BSC["BNB Smart Chain (Escrow & Settlement)"]
-        EC["ShieldTabEscrow.sol (0xb385...73ff)"]
-        TOK["USDT / USDC (mUSDT on Testnet)"]
-        C["Contractor BSC Address"]
-        R["Fresh refundTo Address"]
-        SP -- "attachZecProof(escrowId, zecTxid)" --> EC
-        TOK -- "createEscrow (1-3 milestones)" --> EC
-        EC -- "approveAndRelease()" --> C
-        EC -- "refundMilestone() after deadline" --> R
+    subgraph BSC["BNB Smart Chain (Escrow)"]
+        EC["ShieldTabEscrow.sol"]
+        C["Contractor (USDT)"]
+        R["Fresh refundTo"]
+        EC -- "Release" --> C
+        EC -- "Timeout refund" --> R
     end
 
-    subgraph PROOF["Selective Disclosure"]
-        REC["Payment Receipt (/receipt/ST-104)"]
-        EC --> REC
-        SP -. "txid reference only" .-> REC
-    end
+    REC["Payment Receipt"]
+
+    SP -- "attachZecProof(txid)" --> EC
+    EC --> REC
+    SP -. "txid ref" .-> REC
 ```
 
 ### Milestone Escrow Lifecycle
 
 ```mermaid
 sequenceDiagram
-    participant Payer
-    participant NoirWallet as NoirWallet (Shielded ZEC)
-    participant Escrow as ShieldTabEscrow (BSC)
-    participant Contractor
-    participant Receipt as Payment Receipt
+    participant P as Payer
+    participant N as NoirWallet
+    participant E as BSC Escrow
+    participant C as Contractor
 
-    Payer->>NoirWallet: Send shielded ZEC payment (memo: ST-104)
-    NoirWallet-->>Payer: Confirmed ZEC txid
-    Payer->>Escrow: createEscrow(token, contractor, refundTo, amounts[], deadlines[], zecTxid)
-    Note over Escrow: Or attach later via attachZecProof(escrowId, zecTxid)
-    alt Approved before deadline
-        Payer->>Escrow: approveAndRelease(escrowId, index)
-        Escrow->>Contractor: Transfer USDT/USDC milestone amount
-    else Deadline passes without approval
-        Contractor->>Escrow: refundMilestone(escrowId, index)
-        Escrow-->>Payer: Permissionless refund to fresh refundTo address
+    P->>N: Shielded ZEC (ST-104)
+    N-->>P: ZEC txid
+    P->>E: createEscrow + zecTxid
+    alt Approved
+        P->>E: approveAndRelease()
+        E->>C: USDT payout
+    else Timeout
+        C->>E: refundMilestone()
+        E-->>P: Refund to refundTo
     end
-    Escrow-->>Receipt: Public BSC hashes + ZEC proof reference (no treasury balance leaked)
 ```
 
 ## Privacy & Trust Boundaries
