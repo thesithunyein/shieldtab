@@ -1530,9 +1530,33 @@
       flex-shrink: 0;
     }
 
+  
+    /* === ORIGINAL INTERACTIVE CONVERGING DOT-FIELD BACKGROUND === */
+    #stParticleBg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.62;
+      transition: opacity 0.35s ease;
+    }
+    body.bg-dim #stParticleBg {
+      opacity: 0.2;
+    }
+    header.topbar, main, section.start-stage, footer.site-footer, .modal-backdrop, .toast {
+      position: relative;
+      z-index: 1;
+    }
+    header.topbar { position: sticky; z-index: 40; }
+    .modal-backdrop { position: fixed; z-index: 60; }
+    .toast { position: fixed; z-index: 70; }
+
   </style>
 </head>
 <body>
+  <canvas id="stParticleBg" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="topbar-left">
       <button class="brand" data-tab="start" aria-label="ShieldTab home">
@@ -3480,9 +3504,119 @@
     // Also wire Framer split cell tab links
     document.querySelectorAll(".framer-cell-link[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        if (typeof switchTab === "function") switchTab(btn.getAttribute("data-tab"));
+        document.body.classList.toggle("bg-dim", btn.getAttribute("data-tab") !== "start"); if (typeof switchTab === "function") switchTab(btn.getAttribute("data-tab"));
       });
     });
+
+
+    // === ORIGINAL INTERACTIVE CONVERGING DOT-FIELD (INSPIRED BY PRECISION TELEMETRY) ===
+    (function initParticleField() {
+      const canvas = document.getElementById("stParticleBg");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let w = 0, h = 0, dpr = 1;
+      let targetX = 0.44, targetY = 0.34;
+      let curX = targetX, curY = targetY;
+      let t = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      window.addEventListener("pointermove", (e) => {
+        if (!w || !h) return;
+        targetX = 0.25 + (e.clientX / w) * 0.5;
+        targetY = 0.16 + (e.clientY / h) * 0.48;
+      }, { passive: true });
+
+      // Dim softly on dense data tabs (Escrow / Receipt / Safety), brighten on home hero
+      const origSwitch = window.switchTab;
+      if (typeof origSwitch === "function") {
+        window.switchTab = function(tab) {
+          document.body.classList.toggle("bg-dim", tab !== "start");
+          return origSwitch.apply(this, arguments);
+        };
+      }
+
+      const STREAMS = 26;
+      const DOTS_PER_STREAM = 46;
+
+      function drawFrame() {
+        curX += (targetX - curX) * 0.045;
+        curY += (targetY - curY) * 0.045;
+        t += reduceMotion ? 0 : 0.0045;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const fx = curX * w;
+        const fy = curY * h;
+
+        // Subtle hairline crosshair through focal point
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, fy);
+        ctx.lineTo(w, fy);
+        ctx.moveTo(fx, 0);
+        ctx.lineTo(fx, h);
+        ctx.stroke();
+
+        // Subtle focal reticle ring
+        ctx.strokeStyle = "rgba(134, 239, 172, 0.28)";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 4, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Sweeping converging dot streams
+        for (let s = 0; s < STREAMS; s++) {
+          const norm = (s / (STREAMS - 1)) * 2 - 1; // -1..1
+          const leftY = fy + norm * h * 0.62 + Math.sin(t * 2 + s * 0.35) * 18;
+          const rightY = fy - norm * h * 0.44 + Math.cos(t * 1.7 + s * 0.42) * 14;
+          const isAccent = s % 5 === 0;
+
+          for (let i = 0; i < DOTS_PER_STREAM; i++) {
+            const u = i / (DOTS_PER_STREAM - 1); // 0..1 across screen
+            const px = u * w;
+            // Smooth curve pinching right through (fx, fy)
+            const distToFocal = (u - curX);
+            const curveLeft = (1 - u) * leftY + u * fy;
+            const curveRight = (1 - u) * fy + u * rightY;
+            const blend = 1 / (1 + Math.exp(-distToFocal * 7.5));
+            const baseY = curveLeft * (1 - blend) + curveRight * blend;
+            const wave = Math.sin(u * 6.5 - t * 3.2 + s * 0.5) * (6 + Math.abs(norm) * 10) * Math.min(1, Math.abs(distToFocal) * 2.4);
+            const py = baseY + wave;
+
+            // Fade near edges, crisp near focal region
+            const edgeFade = Math.sin(u * Math.PI);
+            const focalBoost = Math.exp(-distToFocal * distToFocal * 18);
+            const alpha = Math.max(0.03, (0.08 + focalBoost * 0.34) * edgeFade);
+            const radius = 0.85 + focalBoost * 0.75;
+
+            if (isAccent) {
+              ctx.fillStyle = `rgba(134, 239, 172, ${alpha.toFixed(3)})`;
+            } else {
+              ctx.fillStyle = `rgba(220, 224, 222, ${(alpha * 0.82).toFixed(3)})`;
+            }
+            ctx.beginPath();
+            ctx.arc(px, py, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (!reduceMotion) requestAnimationFrame(drawFrame);
+      }
+
+      drawFrame();
+    })();
 
   </script>
 </body>
