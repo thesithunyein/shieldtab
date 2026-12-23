@@ -122,6 +122,9 @@ Full details live in [`THREAT_MODEL.md`](./THREAT_MODEL.md).
 | **Settled amount & timestamp** | **Public** | Mitigated by splitting large invoices into 2–3 smaller milestones rather than a single lump sum. |
 | **Timeout refund wallet** | **Protected** | Refunds always route to a separate `refundTo` address chosen at invoice creation, not the payer's main wallet. |
 
+
+- **Anti-correlation guidance:** The UI recommends splitting larger invoices into 2–3 uneven milestones with staggered release times rather than a single round-number lump sum.
+
 ## Verifiable On-Chain Evidence
 
 | Item | Network | Address / Transaction Hash |
@@ -200,6 +203,13 @@ Use a **testnet-only** burner wallet with a small amount of tBNB (never commit p
 $env:PRIVATE_KEY = "0x<your-testnet-private-key>"
 npm run deploy:bsc-testnet
 ```
+
+
+### 5. Reproducing Escrow #1 with Testnet `mUSDT`
+To mint fresh testnet `mUSDT` (6 decimals) for your own test escrow on BSC Testnet:
+- Token contract: [`0x1EC1C7B9a573159E401122189CCf3CacB9fBED2d`](https://testnet.bscscan.com/address/0x1EC1C7B9a573159E401122189CCf3CacB9fBED2d)
+- Call `mint(yourAddress, 1000000000)` (`1,000 mUSDT`), then `approve(0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff, 1000000000)`.
+- Use `ShieldTabEscrow.createEscrow(...)` or `attachZecProof(escrowId, "0x<64-hex-zec-txid>")` at `gasPrice: 0.1 gwei`.
 
 ## Security
 
