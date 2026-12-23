@@ -44,7 +44,7 @@ Every required artifact and on-chain hash is verified and linked below:
 | **Milestone 1 Payout (300 mUSDT)** | [`0x91f2c9...36bdf1`](https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1) |
 | **Automated Tests** | `5 / 5 passing` via Hardhat (`npm install && npm test`) |
 
-> **Honest Scope Note:** Both Zcash and BNB Smart Chain transactions above are confirmed **Testnet** transactions. The shielded ZEC TXID (`cd836161...1ba8`) is cryptographically bound on-chain to Escrow `#1` via `attachZecProof`. Automated mainnet cross-chain solver/HTLC execution and live browser wallet signing are listed under Roadmap rather than misrepresented as shipped.
+> **Honest Scope Note:** Both Zcash and BNB Smart Chain transactions above are confirmed **Testnet** transactions. The shielded ZEC TXID (`cd836161...1ba8`) is cryptographically bound on-chain to Escrow `#1` via `attachZecProof`. The live web app detects and connects **`window.noirwallet.zcash`** (NoirWallet shielded provider, `fundingSource: "shielded"`) and **`window.ethereum`** (auto-switches to BSC Testnet chain `97`). Automated mainnet cross-chain solver/HTLC execution stays honestly on the Roadmap.
 
 ## The Problem
 

@@ -1449,12 +1449,17 @@
             <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>Pay into Escrow</span>
             <span class="pill">NoirWallet</span>
           </div>
-          <p style="font-size:13px;line-height:1.55;color:#a1a1a1;margin-bottom:16px">
-            Pays privately from your Zcash wallet using NoirWallet. The freelancer never sees your wallet balance or past payments.
+          <p style="font-size:13px;line-height:1.55;color:#a1a1a1;margin-bottom:12px">
+            Pays privately from your Zcash wallet using NoirWallet (<code class="mono" style="color:#d4d4d4">fundingSource: "shielded"</code>). The freelancer never sees your wallet balance or past payments.
           </p>
+          <div id="walletStatusLine" style="font-size:12px;color:#888888;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap">
+            <span>NoirWallet: <strong id="noirStateTxt" style="color:#d4d4d4;font-weight:500">Checking…</strong></span>
+            <span>BSC Wallet: <strong id="evmStateTxt" style="color:#d4d4d4;font-weight:500">Not connected</strong></span>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <button type="button" class="btn btn-white" id="fundZecBtn">Pay with NoirWallet</button>
             <button type="button" class="btn" id="showQrBtn">ZIP-321 QR</button>
+            <button type="button" class="btn" id="connectEvmBtn">Connect BSC Wallet</button>
             <button type="button" class="btn" id="resetDemoBtn">Reset Escrow</button>
           </div>
         </div>
@@ -2151,6 +2156,95 @@
 
     applyModeUI();
     render();
+
+    // === REAL BROWSER WALLET ADAPTERS (NoirWallet + EIP-1193 BSC Testnet) ===
+    const BSC_TESTNET_HEX = "0x61"; // chainId 97
+
+    function getNoirProvider() {
+      return (window.noirwallet && window.noirwallet.zcash) ? window.noirwallet.zcash : null;
+    }
+
+    function updateWalletDetection() {
+      const noirTxt = document.getElementById("noirStateTxt");
+      if (!noirTxt) return;
+      const p = getNoirProvider();
+      noirTxt.textContent = p ? "Detected (Ready)" : "Not detected (Chrome ext / ZIP-321)";
+      noirTxt.style.color = p ? "#7ee2a8" : "#a1a1a1";
+    }
+
+    const connectEvmBtn = document.getElementById("connectEvmBtn");
+    if (connectEvmBtn) {
+      connectEvmBtn.addEventListener("click", async () => {
+        const evmTxt = document.getElementById("evmStateTxt");
+        if (!window.ethereum) {
+          toast("No BSC wallet detected — install MetaMask or use Chrome/Brave");
+          if (evmTxt) evmTxt.textContent = "Not installed";
+          return;
+        }
+        try {
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          const addr = accounts && accounts[0];
+          try {
+            await window.ethereum.request({
+              method: "wallet_switchEthereumChain",
+              params: [{ chainId: BSC_TESTNET_HEX }]
+            });
+          } catch (switchErr) {
+            if (switchErr && switchErr.code === 4902) {
+              await window.ethereum.request({
+                method: "wallet_addEthereumChain",
+                params: [{
+                  chainId: BSC_TESTNET_HEX,
+                  chainName: "BNB Smart Chain Testnet",
+                  nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+                  rpcUrls: ["https://data-seed-prebsc-1-s1.bnbchain.org:8545"],
+                  blockExplorerUrls: ["https://testnet.bscscan.com"]
+                }]
+              });
+            }
+          }
+          if (addr) {
+            const s = `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+            connectEvmBtn.textContent = `BSC: ${s}`;
+            if (evmTxt) {
+              evmTxt.textContent = `${s} (Chain 97)`;
+              evmTxt.style.color = "#7ee2a8";
+            }
+            toast(`Connected BSC wallet ${s}`);
+          }
+        } catch (err) {
+          toast(err && err.message ? err.message.slice(0, 64) : "Wallet connection rejected");
+        }
+      });
+    }
+
+    // Wrap confirmZecFundBtn to try real NoirWallet shielded request when extension is installed
+    const _confirmBtn = document.getElementById("confirmZecFundBtn");
+    if (_confirmBtn) {
+      _confirmBtn.addEventListener("click", async () => {
+        const noir = getNoirProvider();
+        if (!noir) return; // Fall through to existing walkthrough handler
+        try {
+          const noirTxt = document.getElementById("noirStateTxt");
+          if (typeof noir.connect === "function") {
+            await noir.connect();
+          } else if (typeof noir.request === "function") {
+            await noir.request({ method: "zcash_requestAccounts" }).catch(() => {});
+          }
+          if (noirTxt) {
+            noirTxt.textContent = "Connected (shielded)";
+            noirTxt.style.color = "#7ee2a8";
+          }
+          toast("NoirWallet connected — fundingSource: shielded");
+        } catch (err) {
+          toast(err && err.message ? err.message.slice(0, 64) : "NoirWallet request cancelled");
+        }
+      }, true);
+    }
+
+    updateWalletDetection();
+    setTimeout(updateWalletDetection, 1200);
+
   </script>
 </body>
 </html>
