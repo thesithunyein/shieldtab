@@ -205,35 +205,68 @@
 
     /* Stepper */
     .stepper {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
     }
     .step {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 14px;
-      display: flex; align-items: center; gap: 10px;
+      border-radius: 8px; padding: 8px 11px;
+      display: flex; align-items: center; gap: 8px;
     }
     .step.done { border-color: var(--ok-border); background: var(--ok-bg); }
-    .step.current { border-color: #444444; background: #161616; }
+    .step.current { border-color: #444444; background: #141414; }
     .step-idx {
-      width: 22px; height: 22px; border-radius: 999px;
-      font-size: 11px; font-weight: 600; flex-shrink: 0;
+      width: 18px; height: 18px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; flex-shrink: 0;
       display: grid; place-items: center;
       background: #222222; color: var(--muted);
     }
     .step.done .step-idx { background: var(--ok-ink); color: #000; }
     .step.current .step-idx { background: #ffffff; color: #000; }
-    .step-name { font-size: 12.5px; font-weight: 600; color: #fff; line-height: 1.2; }
-    .step-sub { font-size: 11px; color: var(--muted); }
+    .step-name { font-size: 12px; font-weight: 500; color: #fff; line-height: 1.15; }
+    .step-sub { display: none; }
 
-    /* KPIs */
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-    .kpi {
+    /* Single horizontal summary bar */
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 18px;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
+      border-radius: 10px; overflow: hidden;
     }
-    .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-    .kpi-val { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; }
-    .kpi-val.mono { font-family: var(--mono); font-size: 14.5px; padding-top: 3px; }
+    .kpi {
+      background: transparent; border: 0; border-right: 1px solid var(--border);
+      border-radius: 0; padding: 11px 16px;
+    }
+    .kpi:last-child { border-right: 0; }
+    .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .kpi-val { font-size: 18px; font-weight: 600; letter-spacing: -0.025em; }
+    .kpi-val.mono { font-family: var(--mono); font-size: 13px; padding-top: 3px; }
+    .escrow-shell { max-width: 860px; margin: 0 auto; }
+    .ms-row.is-paid { opacity: 0.78; }
+    .ms-row.is-paid .pill-ok { opacity: 0.85; }
+    details.subtle-drawer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0 16px;
+    }
+    details.subtle-drawer > summary {
+      list-style: none; cursor: pointer; padding: 12px 0;
+      font-size: 12.5px; font-weight: 500; color: #a1a1a1;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    details.subtle-drawer > summary::-webkit-details-marker { display: none; }
+    details.subtle-drawer > summary:hover { color: #ffffff; }
+    details.subtle-drawer > .drawer-body { padding-bottom: 12px; border-top: 1px solid #1a1a1a; padding-top: 6px; }
+    details.wallet-drawer { margin-top: 10px; }
+    details.wallet-drawer > summary {
+      list-style: none; cursor: pointer; font-size: 12px; color: #888888;
+      padding: 6px 2px 2px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    details.wallet-drawer > summary::-webkit-details-marker { display: none; }
+    details.wallet-drawer > summary:hover { color: #d4d4d4; }
+    details.wallet-drawer[open] > summary { margin-bottom: 12px; }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi:nth-child(2) { border-right: 0; }
+      .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
 
     /* Grid */
     .grid-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
@@ -1433,109 +1466,111 @@
 
   <!-- VIEW 1: ESCROW -->
   <main id="tab-escrow" class="page hidden">
-    <div class="subhead">
-      <div>
-        <h2 id="escrowTitle">Design Sprint — Mobile Wallet UI</h2>
-        <p>Pay privately with shielded ZEC via NoirWallet. Release USDT on BNB Chain per milestone, or auto-refund if a deadline passes.</p>
+    <div class="escrow-shell">
+      <div class="subhead" style="margin-bottom:14px">
+        <div>
+          <h2 id="escrowTitle">Design Sprint — Mobile Wallet UI</h2>
+          <p>Pay privately with shielded ZEC via NoirWallet. Release USDT on BNB Chain per milestone.</p>
+        </div>
+        <div class="subhead-actions">
+          <button type="button" class="btn" id="copyLinkBtn">Copy Link</button>
+          <button type="button" class="btn btn-white" id="openReceiptBtn">View Receipt</button>
+        </div>
       </div>
-      <div class="subhead-actions">
-        <button type="button" class="btn" id="copyLinkBtn">Copy Invoice Link</button>
-        <button type="button" class="btn btn-white" id="openReceiptBtn">Receipt</button>
+
+      <div class="stepper" id="stepper"></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Total Escrow</div><div class="kpi-val" id="kpiTotal">$1,000</div></div>
+        <div class="kpi"><div class="kpi-label">Released (BSC)</div><div class="kpi-val" id="kpiReleased">$0</div></div>
+        <div class="kpi"><div class="kpi-label">Locked</div><div class="kpi-val" id="kpiRemaining">$1,000</div></div>
+        <div class="kpi"><div class="kpi-label">Funding Source</div><div class="kpi-val mono" id="kpiSource">Unfunded</div></div>
       </div>
-    </div>
 
-    <div class="stepper" id="stepper"></div>
+      <div class="stack" style="gap:16px">
+        <div class="panel" style="padding:16px 18px">
+          <div class="panel-title" style="margin-bottom:10px">
+            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span id="fundingCardTitle">Funding &amp; Proof</span></span>
+            <span class="pill" id="fundingCardBadge">NoirWallet</span>
+          </div>
 
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-label">Total Escrow</div><div class="kpi-val" id="kpiTotal">$1,000</div></div>
-      <div class="kpi"><div class="kpi-label">Released (BSC)</div><div class="kpi-val" id="kpiReleased">$0</div></div>
-      <div class="kpi"><div class="kpi-label">Locked</div><div class="kpi-val" id="kpiRemaining">$1,000</div></div>
-      <div class="kpi"><div class="kpi-label">Funding Source</div><div class="kpi-val mono" id="kpiSource">Unfunded</div></div>
-    </div>
+          <div id="liveProofStrip" style="background:#0d1410;border:1px solid #1d3526;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:#b8e5c8">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <span><strong style="color:#7ee2a8">Shielded Pool Confirmed</strong> · 1 TAZ · Block 4,767,255</span>
+              <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#7ee2a8;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify live RPC</button>
+            </div>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#9fc9ae">
+              <a href="https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">Proof Bound: 0x6769df… ↗</a>
+              <a href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">M1 Payout (300 mUSDT): 0x91f2c9… ↗</a>
+              <span class="mono" style="color:#7ee2a8">Unified Address</span>
+            </div>
+          </div>
 
-    <div class="grid-2">
-      <div class="stack">
-        <div class="panel">
-          <div class="panel-title">
-            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>Pay into Escrow</span>
-            <span class="pill">NoirWallet</span>
-          </div>
-          <p style="font-size:13px;line-height:1.55;color:#a1a1a1;margin-bottom:12px">
-            Pays privately from your Zcash wallet using NoirWallet (<code class="mono" style="color:#d4d4d4">fundingSource: "shielded"</code>). The freelancer never sees your wallet balance or past payments.
-          </p>
-          <div id="walletStatusLine" style="font-size:12px;color:#888888;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap">
-            <span>NoirWallet: <strong id="noirStateTxt" style="color:#d4d4d4;font-weight:500">Checking…</strong></span>
-            <span>BSC Wallet: <strong id="evmStateTxt" style="color:#d4d4d4;font-weight:500">Not connected</strong></span>
-          </div>
-          <div id="liveProofStrip" style="background:#0d1410;border:1px solid #1d3526;border-radius:10px;padding:11px 13px;margin-bottom:14px;font-size:12px;line-height:1.5;color:#b8e5c8">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-              <span><strong style="color:#7ee2a8">Shielded Pool Confirmed:</strong> 1 TAZ · Block 4,767,255</span>
-              <span class="mono" style="color:#7ee2a8;font-size:11px">Unified Address</span>
+          <details id="walletToolsDrawer" class="wallet-drawer" open>
+            <summary id="walletToolsSummary">Wallet controls, ZIP-321 QR &amp; manual attach ▾</summary>
+            <div style="padding-top:4px">
+              <div id="walletStatusLine" style="font-size:12px;color:#888888;margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap">
+                <span>NoirWallet: <strong id="noirStateTxt" style="color:#d4d4d4;font-weight:500">Checking…</strong></span>
+                <span>BSC Wallet: <strong id="evmStateTxt" style="color:#d4d4d4;font-weight:500">Not connected</strong></span>
+              </div>
+              <div id="noirGuidedSteps" style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:10px">
+                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">1 · Connect Noir</span>
+                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">2 · Shielded ZEC / ZIP-321</span>
+                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">3 · Bind &amp; Release on BSC</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <button type="button" class="btn btn-white btn-sm" id="fundZecBtn" style="padding:7px 12px">Pay with NoirWallet</button>
+                <button type="button" class="btn btn-sm" id="showQrBtn" style="padding:7px 11px">ZIP-321 QR</button>
+                <button type="button" class="btn btn-sm" id="connectEvmBtn" style="padding:7px 11px">Connect BSC</button>
+                <button type="button" class="btn btn-sm" id="resetDemoBtn" style="padding:7px 11px;margin-left:auto">Reset</button>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1a1a1a">
+                <label for="zecTxidInput" style="display:block;font-size:11.5px;color:#888888;margin-bottom:6px">Attach ZEC TXID on-chain (<code class="mono" style="color:#a1a1a1">attachZecProof</code>)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input id="zecTxidInput" type="text" class="mono" placeholder="64-hex ZEC txid (with or without 0x)" autocomplete="off" style="flex:1;min-width:190px;background:#0a0a0a;color:#fff;border:1px solid #262626;border-radius:8px;padding:7px 10px;font-size:12px" />
+                  <button type="button" class="btn btn-sm" id="attachOnChainBtn" style="padding:7px 12px;border:1px solid #2e2e2e;background:#141414;color:#fff;white-space:nowrap">Attach Proof On-Chain</button>
+                </div>
+                <div style="font-size:11px;color:#737373;margin-top:8px;line-height:1.45">
+                  Need testnet USDT? Call <code class="mono" style="color:#a1a1a1">mint(addr, 1e9)</code> on <code class="mono" style="color:#a1a1a1">0x1EC1…ED2d</code> (gas: 0.1 gwei).
+                </div>
+              </div>
             </div>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px">
-              <a href="https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">Proof Bound: 0x6769df… ↗</a>
-              <a href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px">M1 Payout (300 mUSDT): 0x91f2c9… ↗</a>
-              <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#7ee2a8;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify live RPC</button>
-            </div>
-          </div>
-          <div id="noirGuidedSteps" style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:12px">
-            <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">1 · Connect Noir</span>
-            <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">2 · Shielded ZEC / ZIP-321</span>
-            <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">3 · Bind &amp; Release on BSC</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <button type="button" class="btn btn-white btn-sm" id="fundZecBtn" style="padding:8px 13px">Pay with NoirWallet</button>
-            <button type="button" class="btn btn-sm" id="showQrBtn" style="padding:8px 12px">ZIP-321 QR</button>
-            <button type="button" class="btn btn-sm" id="connectEvmBtn" style="padding:8px 12px">Connect BSC</button>
-            <button type="button" class="btn btn-sm" id="resetDemoBtn" style="padding:8px 12px">Reset</button>
-          </div>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid #1a1a1a">
-            <label for="zecTxidInput" style="display:block;font-size:11.5px;color:#888888;margin-bottom:6px">Attach ZEC TXID on-chain (<code class="mono" style="color:#a1a1a1">attachZecProof</code>)</label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="zecTxidInput" type="text" class="mono" placeholder="64-hex ZEC txid (with or without 0x)" autocomplete="off" style="flex:1;min-width:190px;background:#0a0a0a;color:#fff;border:1px solid #262626;border-radius:8px;padding:8px 11px;font-size:12px" />
-              <button type="button" class="btn btn-sm" id="attachOnChainBtn" style="padding:8px 13px;border:1px solid #2e2e2e;background:#141414;color:#fff;white-space:nowrap">Attach Verified ZEC Proof (On-Chain)</button>
-            </div>
-            <div style="font-size:11.5px;color:#737373;margin-top:9px;line-height:1.45">
-              Privacy tip: split larger payouts into 2–3 uneven milestones with staggered release times. Need testnet USDT? Call <code class="mono" style="color:#a1a1a1">mint(addr, 1e9)</code> on <code class="mono" style="color:#a1a1a1">0x1EC1…ED2d</code> (gas: 0.1 gwei).
-            </div>
-          </div>
+          </details>
         </div>
 
-        <div class="panel">
+        <div class="panel" style="padding:18px 20px">
           <div class="panel-title">
             <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Milestones</span>
             <span class="pill" id="escrowIdPill">#ST-104</span>
           </div>
           <div id="milestoneList" class="stack"></div>
         </div>
-      </div>
 
-      <div class="stack">
-        <div class="panel">
-          <div class="panel-title">
-            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H13a3 3 0 0 1 3 3v6.5"/></svg></span>Details</span>
+        <details class="subtle-drawer">
+          <summary><span>Show contract &amp; wallet details</span><span>▾</span></summary>
+          <div class="drawer-body">
+            <div class="kv-row">
+              <span class="kv-key">Your ZEC Wallet</span>
+              <span class="kv-val">Private (hidden)</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Freelancer (BSC)</span>
+              <span class="kv-val mono" id="metaContractor">0x8a4F...92c1</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Refund Wallet</span>
+              <span class="kv-val mono" id="metaRefund">0x3d91...e4b0</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Escrow Contract</span>
+              <span class="kv-val mono"><a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">0xb385...73ff ↗</a></span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">ZEC Payment</span>
+              <span class="kv-val mono" id="metaZecHash">Pending</span>
+            </div>
           </div>
-          <div class="kv-row">
-            <span class="kv-key">Your ZEC Wallet</span>
-            <span class="kv-val">Private (hidden)</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">Freelancer (BSC)</span>
-            <span class="kv-val mono" id="metaContractor">0x8a4F...92c1</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">Refund Wallet</span>
-            <span class="kv-val mono" id="metaRefund">0x3d91...e4b0</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">Escrow Contract</span>
-            <span class="kv-val mono"><a href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">0xb385...73ff ↗</a></span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">ZEC Payment</span>
-            <span class="kv-val mono" id="metaZecHash">Pending</span>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
   </main>
@@ -1597,7 +1632,7 @@
         </div>
       </div>
 
-      <div class="panel" style="padding:24px">
+      <div class="panel" style="padding:20px 22px">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px">
           <div>
             <div class="mono" style="font-size:11.5px;color:#737373;margin-bottom:4px" id="rcptId">/receipt/ST-104</div>
@@ -1623,7 +1658,7 @@
           <span class="kv-key">Freelancer BSC Address</span>
           <span class="kv-val mono" id="rcptContractor">0x8a4F...92c1</span>
         </div>
-        <div class="kv-row" style="margin-bottom:18px">
+        <div class="kv-row" style="margin-bottom:14px">
           <span class="kv-key">Verification Hash</span>
           <span class="kv-val mono" id="rcptDigest">Click "Verify Receipt"</span>
         </div>
@@ -1638,7 +1673,7 @@
         </div>
       </div>
 
-      <div class="panel" style="margin-top:16px;padding:18px 20px">
+      <div class="panel" style="margin-top:12px;padding:16px 20px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
           <span style="font-size:13px;font-weight:600;color:#ffffff">Verified Cross-Chain Evidence</span>
           <span class="pill pill-ok">Escrow #1 · Confirmed</span>
@@ -1974,11 +2009,32 @@
 
       const fundBtn = document.getElementById("fundZecBtn");
       fundBtn.disabled = state.funded;
-      fundBtn.textContent = state.funded ? "Shielded ZEC Funded ✓" : "Pay with NoirWallet";
+      fundBtn.textContent = state.funded ? "Funded ✓" : "Pay with NoirWallet";
+      fundBtn.classList.toggle("btn-white", !state.funded);
       fundBtn.classList.toggle("btn-quiet", state.funded);
 
       const proofStrip = document.getElementById("liveProofStrip");
       if (proofStrip) proofStrip.classList.toggle("verified", state.funded);
+
+      const cardTitle = document.getElementById("fundingCardTitle");
+      if (cardTitle) cardTitle.textContent = state.funded ? "Verified Shielded Funding" : "Pay into Escrow";
+
+      const cardBadge = document.getElementById("fundingCardBadge");
+      if (cardBadge) {
+        cardBadge.textContent = state.funded ? "Escrow #1 · Confirmed" : "NoirWallet";
+        cardBadge.className = state.funded ? "pill pill-ok" : "pill";
+      }
+
+      const walletDrawer = document.getElementById("walletToolsDrawer");
+      if (walletDrawer) {
+        walletDrawer.open = !state.funded;
+      }
+      const walletSummary = document.getElementById("walletToolsSummary");
+      if (walletSummary) {
+        walletSummary.textContent = state.funded
+          ? "Advanced: ZIP-321 QR, Connect BSC, Attach Proof or Reset ▾"
+          : "Wallet controls, ZIP-321 QR & manual attach ▾";
+      }
 
       const guidedSteps = document.getElementById("noirGuidedSteps");
       if (guidedSteps) guidedSteps.style.display = state.funded ? "none" : "flex";
@@ -2014,7 +2070,7 @@
         if (m.status === "refunded") pill = `<span class="pill pill-err">Refunded</span>`;
         const canAct = state.funded && m.status === "waiting";
         return `
-          <div class="ms-row">
+          <div class="ms-row ${m.status === 'paid' ? 'is-paid' : ''}">
             <div>
               <div class="ms-title">${m.name}</div>
               <div class="ms-sub">Due ${m.deadline}${m.tx ? ` · <a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#a1a1a1;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>` : ''}</div>
@@ -2045,6 +2101,16 @@
       document.getElementById("rcptPaid").textContent = `${fmt(released)} USDT`;
       document.getElementById("rcptZecHash").textContent = state.zecHash ? short(state.zecHash) : "Not funded yet";
       document.getElementById("rcptContractor").textContent = short(state.contractor);
+      if (state.funded && typeof buildProofJson === "function" && window.crypto && crypto.subtle) {
+        const _rcptData = new TextEncoder().encode(buildProofJson());
+        crypto.subtle.digest("SHA-256", _rcptData).then(buf => {
+          const hex = "0x" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+          const dEl = document.getElementById("rcptDigest");
+          const bEl = document.getElementById("rcptVerifyBadge");
+          if (dEl) dEl.textContent = short(hex);
+          if (bEl) bEl.textContent = "VERIFIED · SHA-256";
+        }).catch(() => {});
+      }
       document.getElementById("rcptTableBody").innerHTML = state.milestones.map(m => `
         <tr>
           <td>${m.name}</td>
