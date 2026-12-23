@@ -2327,6 +2327,42 @@
               No. The read-only proof link shows only that invoice’s milestone statuses, ZEC funding evidence, and BSC payout hashes so both sides have tax-ready accounting proof without leaking treasury activity.
             </div>
           </details>
+          <details class="faq-item">
+            <summary>
+              <span>Which wallets are supported for ZEC and BSC?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              For private ZEC funding, ShieldTab detects NoirWallet directly (using <code class="mono" style="color:#d4d4d4">fundingSource: "shielded"</code>) and falls back to a ZIP-321 QR code for compatible Zcash wallets. On BNB Smart Chain, any EIP-1193 wallet such as MetaMask works and auto-switches to BSC Testnet (chain 97).
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Is ShieldTab live on mainnet or testnet right now?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Both Zcash and BNB Smart Chain Escrow #1 records are confirmed testnet transactions using <code class="mono" style="color:#d4d4d4">mUSDT</code>. Full automated ZEC-to-BSC liquidity routing through a solver or HTLC is scoped as a future upgrade. Local preview actions without a wallet are clearly labeled as Preview.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Why split an invoice into uneven milestones?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              A single round lump sum is easier to match between chains by amount and timing. Splitting work into 2 or 3 uneven milestones with staggered release windows improves the Privacy Split Score and reduces cross-chain correlation risk.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>How can I verify the Escrow #1 proof myself?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Open <button type="button" class="faq-inline-link" data-tab="escrow">Escrow</button> and click Re-verify RPC to read <code class="mono" style="color:#d4d4d4">getEscrow(1)</code> live from BSC Testnet, or open <button type="button" class="faq-inline-link" data-tab="receipt">Receipt</button> to inspect the BscScan links and auto-computed SHA-256 verification hash.
+            </div>
+          </details>
         </div>
       </div>
     </div>
