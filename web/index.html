@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShieldTab — Private ZEC-Funded Escrow for BNB Chain</title>
+  <title>ShieldTab | Private ZEC-Funded Escrow for BNB Chain</title>
   <link rel="canonical" href="https://shieldtabapp.vercel.app/" />
-  <meta property="og:title" content="ShieldTab — Private Milestone Escrow on BNB Chain" />
+  <meta property="og:title" content="ShieldTab | Private Milestone Escrow on BNB Chain" />
   <meta property="og:description" content="Pay contractors privately with shielded ZEC via NoirWallet. Release clean USDT on BNB Chain with a shareable payment receipt." />
   <meta property="og:url" content="https://shieldtabapp.vercel.app/" />
   <meta property="og:type" content="website" />
@@ -205,24 +205,26 @@
 
     /* Stepper */
     .stepper {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 14px; padding: 2px 2px 12px;
+      border-bottom: 1px solid #161616;
     }
     .step {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 11px;
-      display: flex; align-items: center; gap: 8px;
+      background: transparent; border: 0; padding: 0;
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #666666;
     }
-    .step.done { border-color: var(--ok-border); background: var(--ok-bg); }
-    .step.current { border-color: #444444; background: #141414; }
+    .step.done { color: #d4d4d4; }
+    .step.current { color: #ffffff; }
     .step-idx {
-      width: 18px; height: 18px; border-radius: 999px;
-      font-size: 10px; font-weight: 600; flex-shrink: 0;
+      width: 16px; height: 16px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 700; flex-shrink: 0;
       display: grid; place-items: center;
-      background: #222222; color: var(--muted);
+      background: #1a1a1a; color: #666666;
     }
-    .step.done .step-idx { background: var(--ok-ink); color: #000; }
-    .step.current .step-idx { background: #ffffff; color: #000; }
-    .step-name { font-size: 12px; font-weight: 500; color: #fff; line-height: 1.15; }
+    .step.done .step-idx { background: #4ade80; color: #000000; }
+    .step.current .step-idx { background: #ffffff; color: #000000; }
+    .step-name { font-size: 12px; font-weight: 500; color: inherit; line-height: 1; }
     .step-sub { display: none; }
 
     /* Single horizontal summary bar */
@@ -373,13 +375,24 @@
 
     .toast {
       position: fixed; bottom: 22px; right: 22px; z-index: 70;
-      background: #ffffff; color: #000000;
-      padding: 9px 15px; border-radius: 8px;
-      font-size: 13px; font-weight: 600;
-      opacity: 0; transform: translateY(8px); transition: 0.18s ease;
-      pointer-events: none;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(12, 12, 12, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #f5f5f5; border: 1px solid #262626;
+      padding: 10px 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0; transform: translateY(10px) scale(0.98);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none; max-width: min(380px, calc(100vw - 32px));
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast::before {
+      content: ""; width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0;
+      background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+    }
+    .toast.info::before { background: #3898ff; box-shadow: 0 0 8px rgba(56, 152, 255, 0.55); }
+    .toast.warn::before { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
 
     @media (max-width: 820px) {
       .topbar { padding: 0 16px; }
@@ -1198,6 +1211,305 @@
       html { scroll-behavior: auto; }
     }
 
+  
+    /* === FRAMER LIVE MOVING SLIDESHOW === */
+    .live-reel {
+      margin-top: 28px;
+      position: relative;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      display: grid;
+      gap: 12px;
+      padding: 4px 0;
+    }
+    .reel-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      will-change: transform;
+    }
+    .reel-track.left { animation: stReelLeft 34s linear infinite; }
+    .reel-track.right { animation: stReelRight 40s linear infinite; }
+    .live-reel:hover .reel-track { animation-play-state: paused; }
+    @keyframes stReelLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes stReelRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .reel-card {
+      width: 268px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: 1px solid #1b1b1b;
+      padding: 18px 18px 16px;
+      background: #070707;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .reel-card:hover { border-color: #303030; transform: translateY(-2px); }
+    .reel-card.glow-green { background: radial-gradient(200px 100px at 0% 0%, rgba(74, 222, 128, 0.11), transparent 72%), #070707; }
+    .reel-card.glow-blue { background: radial-gradient(200px 100px at 0% 0%, rgba(56, 152, 255, 0.12), transparent 72%), #070707; }
+    .reel-card.glow-purple { background: radial-gradient(200px 100px at 0% 0%, rgba(139, 92, 246, 0.13), transparent 72%), #070707; }
+    .reel-card.glow-amber { background: radial-gradient(200px 100px at 0% 0%, rgba(251, 191, 36, 0.10), transparent 72%), #070707; }
+    .reel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .reel-kicker {
+      font-size: 10.5px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7a7a7a;
+    }
+    .reel-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: #4ade80;
+    }
+    .reel-dot.blue { background: #3898ff; }
+    .reel-dot.purple { background: #a78bfa; }
+    .reel-dot.amber { background: #fbbf24; }
+    .reel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .reel-meta {
+      font-size: 12px;
+      color: #8a8a8a;
+      font-family: var(--mono);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reel-track.left, .reel-track.right { animation: none; }
+    }
+
+  
+    /* === DISCIPLINED MONOCHROME PRODUCT SYSTEM (ZERO NEON / ZERO AI GLOWS) === */
+    :root {
+      --bg: #000000;
+      --surface: #070707;
+      --border: #1a1a1a;
+      --ink: #fafafa;
+      --muted: #8a8a8a;
+      --ok-ink: #4ade80;
+    }
+    body {
+      background: #000000 !important;
+      color: #fafafa;
+    }
+    .panel, .framer-split, .framer-grid-8, .kpis, .faq-item, details.subtle-drawer {
+      background: #060606;
+      border-color: #191919;
+      box-shadow: none !important;
+    }
+    .framer-split:hover, .panel:hover, .faq-item[open] {
+      border-color: #242424;
+    }
+    /* Strip rainbow corner glows on moving reel cards -> pure monochrome hairline cards */
+    .reel-card,
+    .reel-card.glow-green,
+    .reel-card.glow-blue,
+    .reel-card.glow-purple,
+    .reel-card.glow-amber {
+      background: #060606 !important;
+      border: 1px solid #191919 !important;
+      box-shadow: none !important;
+    }
+    .reel-card:hover {
+      background: #0b0b0b !important;
+      border-color: #2b2b2b !important;
+      transform: none !important;
+    }
+    .reel-dot,
+    .reel-dot.blue,
+    .reel-dot.purple,
+    .reel-dot.amber {
+      background: #3f3f46 !important;
+      box-shadow: none !important;
+    }
+    .reel-card.glow-green .reel-dot {
+      background: #22c55e !important;
+    }
+    /* Calm monochrome telemetry bars & kill pulsing glow */
+    .framer-bar-fill {
+      background: #e5e5e5 !important;
+    }
+    .framer-bar-val {
+      color: #a3a3a3 !important;
+    }
+    .framer-stat-dot {
+      background: #22c55e !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    .framer-good-badge {
+      color: #a3e6b8 !important;
+      border-color: #1f3326 !important;
+      background: #0a140e !important;
+    }
+    .framer-tooltip {
+      background: #0a0a0a !important;
+      border-color: #222222 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+    }
+    /* Calm proof bar: no loud neon green tint */
+    #liveProofStrip, #liveProofStrip.verified {
+      background: #070d0a !important;
+      border: 1px solid #1a2d22 !important;
+      box-shadow: none !important;
+      color: #d4d4d8 !important;
+    }
+    /* Quiet, crisp dark toast: zero glowing orbs */
+    .toast {
+      background: #0c0c0c !important;
+      border: 1px solid #242424 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+    }
+    .toast::before {
+      width: 6px !important;
+      height: 6px !important;
+      box-shadow: none !important;
+      background: #22c55e !important;
+    }
+    .toast.info::before { background: #a1a1aa !important; box-shadow: none !important; }
+    .toast.warn::before { background: #eab308 !important; box-shadow: none !important; }
+    /* Crisp monochrome SVG chart strokes */
+    .framer-chart-wrap path[stroke="#8b5cf6"] { stroke: #e5e5e5 !important; }
+    .framer-chart-wrap path[stroke="#3898ff"] { stroke: #52525b !important; }
+    .framer-chart-wrap stop[stop-color="#8b5cf6"] { stop-color: #ffffff !important; stop-opacity: 0.12 !important; }
+    .framer-chart-wrap stop[stop-color="#3898ff"] { stop-color: #71717a !important; stop-opacity: 0.08 !important; }
+    .framer-tooltip-row span[style*="#a78bfa"] { color: #e5e5e5 !important; }
+    .framer-tooltip-row span[style*="#3898ff"] { color: #a1a1aa !important; }
+    /* Clean, consistent buttons */
+    .btn {
+      background: #0a0a0a;
+      border-color: #262626;
+      color: #e4e4e7;
+    }
+    .btn:hover:not(:disabled) {
+      background: #141414;
+      border-color: #363636;
+      color: #ffffff;
+    }
+    .btn-white {
+      background: #fafafa;
+      border-color: #fafafa;
+      color: #000000;
+    }
+    .btn-white:hover:not(:disabled) {
+      background: #e4e4e7;
+      border-color: #e4e4e7;
+      color: #000000;
+    }
+    /* Crisp step dots */
+    .step.done .step-idx { background: #22c55e !important; color: #000000 !important; }
+    .step.current .step-idx { background: #fafafa !important; color: #000000 !important; }
+
+  
+    /* === PRECISION FIXES: STEPPER, KPI DIVIDERS, QUIET LINKS, MILESTONE GHOST === */
+    /* 1. Strip capsule borders/backgrounds from .step, .step.done, .step.current */
+    .stepper {
+      gap: 24px !important;
+      padding: 4px 0 14px !important;
+      border-bottom: 1px solid #181818 !important;
+    }
+    .step,
+    .step.done,
+    .step.current {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    .step.done .step-name { color: #d4d4d8 !important; }
+    .step.current .step-name { color: #ffffff !important; font-weight: 600 !important; }
+    .step .step-name { color: #63636b !important; }
+
+    /* 2. Flat single horizontal KPI bar: ZERO inner rounded corners */
+    .kpis {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 0 !important;
+      background: #060606 !important;
+      border: 1px solid #1a1a1a !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+    }
+    .kpis .kpi {
+      background: transparent !important;
+      border: 0 !important;
+      border-right: 1px solid #181818 !important;
+      border-radius: 0 !important;
+      padding: 13px 18px !important;
+      box-shadow: none !important;
+    }
+    .kpis .kpi:last-child { border-right: 0 !important; }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: repeat(2, 1fr) !important; }
+      .kpis .kpi:nth-child(2) { border-right: 0 !important; }
+      .kpis .kpi:nth-child(1), .kpis .kpi:nth-child(2) { border-bottom: 1px solid #181818 !important; }
+    }
+
+    /* 3. Quiet, refined links: NO harsh permanent underlines */
+    #liveProofStrip a,
+    #liveProofStrip button#verifyRpcBtn,
+    .ms-sub a,
+    td a,
+    .kv-val a {
+      text-decoration: none !important;
+      border-bottom: 1px solid transparent !important;
+      transition: color 0.15s ease, border-color 0.15s ease !important;
+    }
+    #liveProofStrip a { color: #a1a1aa !important; }
+    #liveProofStrip a:hover { color: #ffffff !important; border-bottom-color: #52525b !important; }
+    #liveProofStrip button#verifyRpcBtn { color: #4ade80 !important; }
+    #liveProofStrip button#verifyRpcBtn:hover { color: #86efac !important; border-bottom-color: #4ade80 !important; }
+    .ms-sub a { color: #71717a !important; }
+    .ms-sub a:hover { color: #e4e4e7 !important; border-bottom-color: #52525b !important; }
+    td a, .kv-val a { color: #d4d4d8 !important; }
+    td a:hover, .kv-val a:hover { color: #ffffff !important; border-bottom-color: #71717a !important; }
+
+    /* 4. Milestone rows: hairline divider feel + quiet ghost Refund button */
+    #milestoneList { gap: 8px !important; }
+    #milestoneList .ms-row {
+      background: #080808 !important;
+      border: 1px solid #161616 !important;
+      border-radius: 10px !important;
+      padding: 14px 16px !important;
+    }
+    #milestoneList .ms-row.is-paid {
+      opacity: 0.72 !important;
+      background: #060606 !important;
+    }
+    #milestoneList .ms-actions .btn:not(.btn-white) {
+      background: transparent !important;
+      border-color: transparent !important;
+      color: #71717a !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+    #milestoneList .ms-actions .btn:not(.btn-white):hover {
+      color: #e4e4e7 !important;
+      background: #141414 !important;
+    }
+    #milestoneList .pill-ok {
+      background: transparent !important;
+      border-color: #1f3a2a !important;
+      color: #4ade80 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1677,6 +1989,214 @@
         </div>
       </div>
 
+
+      <div class="live-reel" aria-label="Live ShieldTab verified flow highlights">
+        <div class="reel-track left">
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Zcash Testnet</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">Shielded ZEC Input</div>
+              <div class="reel-meta">Block 4,767,255 · 1 TAZ</div>
+            </div>
+          </div>
+          <div class="reel-card glow-purple">
+            <div class="reel-top">
+              <span class="reel-kicker">BSC Binding</span>
+              <span class="reel-dot purple"></span>
+            </div>
+            <div>
+              <div class="reel-title">On-Chain Proof Bound</div>
+              <div class="reel-meta">0x6769df...fb3dde</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Payout Settled</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">Milestone 1 Paid</div>
+              <div class="reel-meta">300 mUSDT · 0x91f2...bdf1</div>
+            </div>
+          </div>
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Selective Proof</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">SHA-256 Receipt</div>
+              <div class="reel-meta">Tax-ready · private balance</div>
+            </div>
+          </div>
+          <div class="reel-card glow-amber">
+            <div class="reel-top">
+              <span class="reel-kicker">Smart Escrow</span>
+              <span class="reel-dot amber"></span>
+            </div>
+            <div>
+              <div class="reel-title">ShieldTabEscrow</div>
+              <div class="reel-meta">0xb385...73ff · 0.1 gwei</div>
+            </div>
+          </div>
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Zcash Testnet</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">Shielded ZEC Input</div>
+              <div class="reel-meta">Block 4,767,255 · 1 TAZ</div>
+            </div>
+          </div>
+          <div class="reel-card glow-purple">
+            <div class="reel-top">
+              <span class="reel-kicker">BSC Binding</span>
+              <span class="reel-dot purple"></span>
+            </div>
+            <div>
+              <div class="reel-title">On-Chain Proof Bound</div>
+              <div class="reel-meta">0x6769df...fb3dde</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Payout Settled</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">Milestone 1 Paid</div>
+              <div class="reel-meta">300 mUSDT · 0x91f2...bdf1</div>
+            </div>
+          </div>
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Selective Proof</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">SHA-256 Receipt</div>
+              <div class="reel-meta">Tax-ready · private balance</div>
+            </div>
+          </div>
+          <div class="reel-card glow-amber">
+            <div class="reel-top">
+              <span class="reel-kicker">Smart Escrow</span>
+              <span class="reel-dot amber"></span>
+            </div>
+            <div>
+              <div class="reel-title">ShieldTabEscrow</div>
+              <div class="reel-meta">0xb385...73ff · 0.1 gwei</div>
+            </div>
+          </div>
+        </div>
+        <div class="reel-track right">
+          <div class="reel-card glow-purple">
+            <div class="reel-top">
+              <span class="reel-kicker">Wallet Rail</span>
+              <span class="reel-dot purple"></span>
+            </div>
+            <div>
+              <div class="reel-title">NoirWallet Adapter</div>
+              <div class="reel-meta">fundingSource: "shielded"</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Fallback</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">ZIP-321 QR Support</div>
+              <div class="reel-meta">Works with Zcash wallets</div>
+            </div>
+          </div>
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Anti-Correlation</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">Privacy Split Score</div>
+              <div class="reel-meta">3 uneven milestones</div>
+            </div>
+          </div>
+          <div class="reel-card glow-amber">
+            <div class="reel-top">
+              <span class="reel-kicker">Safety Rule</span>
+              <span class="reel-dot amber"></span>
+            </div>
+            <div>
+              <div class="reel-title">Auto-Refund Deadlines</div>
+              <div class="reel-meta">Missed sprint returns funds</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Live Verification</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">BSC Testnet RPC</div>
+              <div class="reel-meta">getEscrow(1) · Chain 97</div>
+            </div>
+          </div>
+          <div class="reel-card glow-purple">
+            <div class="reel-top">
+              <span class="reel-kicker">Wallet Rail</span>
+              <span class="reel-dot purple"></span>
+            </div>
+            <div>
+              <div class="reel-title">NoirWallet Adapter</div>
+              <div class="reel-meta">fundingSource: "shielded"</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Fallback</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">ZIP-321 QR Support</div>
+              <div class="reel-meta">Works with Zcash wallets</div>
+            </div>
+          </div>
+          <div class="reel-card glow-green">
+            <div class="reel-top">
+              <span class="reel-kicker">Anti-Correlation</span>
+              <span class="reel-dot"></span>
+            </div>
+            <div>
+              <div class="reel-title">Privacy Split Score</div>
+              <div class="reel-meta">3 uneven milestones</div>
+            </div>
+          </div>
+          <div class="reel-card glow-amber">
+            <div class="reel-top">
+              <span class="reel-kicker">Safety Rule</span>
+              <span class="reel-dot amber"></span>
+            </div>
+            <div>
+              <div class="reel-title">Auto-Refund Deadlines</div>
+              <div class="reel-meta">Missed sprint returns funds</div>
+            </div>
+          </div>
+          <div class="reel-card glow-blue">
+            <div class="reel-top">
+              <span class="reel-kicker">Live Verification</span>
+              <span class="reel-dot blue"></span>
+            </div>
+            <div>
+              <div class="reel-title">BSC Testnet RPC</div>
+              <div class="reel-meta">getEscrow(1) · Chain 97</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <section class="framer-built-sec" aria-label="Who ShieldTab is built for">
         <h2 class="framer-built-title">Built for everyone who pays on-chain</h2>
         <div class="framer-grid-8">
@@ -1742,7 +2262,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body">
-              No. Milestone funds sit in a minimal, non-custodial BSC escrow contract—only the payer can release funds early, and double-claims are blocked. See <button type="button" class="faq-inline-link" data-tab="threat">Safety</button> for cross-chain routing and solver trust boundaries.
+              No. Milestone funds sit in a minimal, non-custodial BSC escrow contract. Only the payer can release funds early, and double-claims are blocked. See <button type="button" class="faq-inline-link" data-tab="threat">Safety</button> for cross-chain routing and solver trust boundaries.
             </div>
           </details>
           <details class="faq-item">
@@ -1751,7 +2271,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body">
-              Once a milestone’s deadline expires, anyone can trigger a permissionless refund back to the designated refund address set when the invoice was created—preventing funds from getting locked indefinitely.
+              Once a milestone’s deadline expires, anyone can trigger a permissionless refund back to the designated refund address set when the invoice was created, preventing funds from getting locked indefinitely.
             </div>
           </details>
           <details class="faq-item">
@@ -1770,88 +2290,83 @@
 
   <!-- VIEW 1: ESCROW -->
   <main id="tab-escrow" class="page hidden">
-    <div class="escrow-shell">
+    <div class="escrow-shell" style="max-width:820px;margin:0 auto">
       <div class="subhead" style="margin-bottom:14px">
         <div>
-          <h2 id="escrowTitle">Design Sprint — Mobile Wallet UI</h2>
-          <p>Pay privately with shielded ZEC via NoirWallet. Release USDT on BNB Chain per milestone.</p>
+          <h2 id="escrowTitle" style="font-size:24px;letter-spacing:-0.03em">Design Sprint: Mobile Wallet UI</h2>
+          <p style="font-size:13.5px;color:#888888">Private shielded ZEC funding · milestone USDT payouts on BNB Chain.</p>
         </div>
         <div class="subhead-actions">
-          <button type="button" class="btn" id="copyLinkBtn">Copy Link</button>
-          <button type="button" class="btn btn-white" id="openReceiptBtn">View Receipt</button>
+          <button type="button" class="btn btn-sm" id="copyLinkBtn" style="padding:8px 13px">Copy Link</button>
+          <button type="button" class="btn btn-white btn-sm" id="openReceiptBtn" style="padding:8px 14px">View Receipt</button>
         </div>
       </div>
 
       <div class="stepper" id="stepper"></div>
 
-      <div class="kpis">
-        <div class="kpi"><div class="kpi-label">Total Escrow</div><div class="kpi-val" id="kpiTotal">$1,000</div></div>
-        <div class="kpi"><div class="kpi-label">Released (BSC)</div><div class="kpi-val" id="kpiReleased">$0</div></div>
+      <div class="kpis" style="margin-bottom:14px">
+        <div class="kpi"><div class="kpi-label">Total</div><div class="kpi-val" id="kpiTotal">$1,000</div></div>
+        <div class="kpi"><div class="kpi-label">Released</div><div class="kpi-val" id="kpiReleased">$0</div></div>
         <div class="kpi"><div class="kpi-label">Locked</div><div class="kpi-val" id="kpiRemaining">$1,000</div></div>
-        <div class="kpi"><div class="kpi-label">Funding Source</div><div class="kpi-val mono" id="kpiSource">Unfunded</div></div>
+        <div class="kpi"><div class="kpi-label">Source</div><div class="kpi-val mono" id="kpiSource">Unfunded</div></div>
       </div>
 
-      <div class="stack" style="gap:16px">
-        <div class="panel" style="padding:16px 18px">
-          <div class="panel-title" style="margin-bottom:10px">
-            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span id="fundingCardTitle">Funding &amp; Proof</span></span>
-            <span class="pill" id="fundingCardBadge">NoirWallet</span>
-          </div>
+      <div id="liveProofStrip" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(16,32,24,0.4);border:1px solid rgba(74,222,128,0.22);border-radius:10px;padding:11px 15px;margin-bottom:18px;font-size:12.5px;color:#b8e5c8">
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span style="width:7px;height:7px;border-radius:999px;background:#4ade80;display:inline-block;flex-shrink:0"></span>
+          <span><strong style="color:#86efac;font-weight:600">Shielded ZEC Confirmed</strong> · 1 TAZ · Block 4,767,255</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px">
+          <a href="https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">Proof ↗</a>
+          <a href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">Payout ↗</a>
+          <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#86efac;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify RPC</button>
+        </span>
+      </div>
 
-          <div id="liveProofStrip" style="background:rgba(16,32,24,0.45);border:1px solid rgba(126,226,168,0.2);border-radius:10px;padding:11px 14px;font-size:12.5px;line-height:1.5;color:#b8e5c8">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-              <span><strong style="color:#7ee2a8">Shielded Pool Confirmed</strong> · 1 TAZ · Block 4,767,255</span>
-              <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#7ee2a8;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify live RPC</button>
-            </div>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#9fc9ae">
-              <a href="https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">Proof Bound: 0x6769df… ↗</a>
-              <a href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener noreferrer" style="color:#d8f5e3;text-decoration:underline;text-underline-offset:3px">M1 Payout (300 mUSDT): 0x91f2c9… ↗</a>
-              <span class="mono" style="color:#7ee2a8">Unified Address</span>
-            </div>
-          </div>
-
-          <details id="walletToolsDrawer" class="wallet-drawer" open>
-            <summary id="walletToolsSummary">Wallet controls, ZIP-321 QR &amp; manual attach ▾</summary>
-            <div style="padding-top:4px">
-              <div id="walletStatusLine" style="font-size:12px;color:#888888;margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap">
-                <span>NoirWallet: <strong id="noirStateTxt" style="color:#d4d4d4;font-weight:500">Checking…</strong></span>
-                <span>BSC Wallet: <strong id="evmStateTxt" style="color:#d4d4d4;font-weight:500">Not connected</strong></span>
-              </div>
-              <div id="noirGuidedSteps" style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:10px">
-                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">1 · Connect Noir</span>
-                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">2 · Shielded ZEC / ZIP-321</span>
-                <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">3 · Bind &amp; Release on BSC</span>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-                <button type="button" class="btn btn-white btn-sm" id="fundZecBtn" style="padding:7px 12px">Pay with NoirWallet</button>
-                <button type="button" class="btn btn-sm" id="showQrBtn" style="padding:7px 11px">ZIP-321 QR</button>
-                <button type="button" class="btn btn-sm" id="connectEvmBtn" style="padding:7px 11px">Connect BSC</button>
-                <button type="button" class="btn btn-sm" id="resetDemoBtn" style="padding:7px 11px;margin-left:auto">Reset</button>
-              </div>
-              <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1a1a1a">
-                <label for="zecTxidInput" style="display:block;font-size:11.5px;color:#888888;margin-bottom:6px">Attach ZEC TXID on-chain (<code class="mono" style="color:#a1a1a1">attachZecProof</code>)</label>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <input id="zecTxidInput" type="text" class="mono" placeholder="64-hex ZEC txid (with or without 0x)" autocomplete="off" style="flex:1;min-width:190px;background:#0a0a0a;color:#fff;border:1px solid #262626;border-radius:8px;padding:7px 10px;font-size:12px" />
-                  <button type="button" class="btn btn-sm" id="attachOnChainBtn" style="padding:7px 12px;border:1px solid #2e2e2e;background:#141414;color:#fff;white-space:nowrap">Attach Proof On-Chain</button>
-                </div>
-                <div style="font-size:11px;color:#737373;margin-top:8px;line-height:1.45">
-                  Need testnet USDT? Call <code class="mono" style="color:#a1a1a1">mint(addr, 1e9)</code> on <code class="mono" style="color:#a1a1a1">0x1EC1…ED2d</code> (gas: 0.1 gwei).
-                </div>
-              </div>
-            </div>
-          </details>
+      <div class="panel" style="padding:18px 20px;margin-bottom:14px">
+        <div class="panel-title" style="margin-bottom:12px">
+          <span style="font-size:14px;font-weight:600;color:#ffffff">Milestones</span>
+          <span class="pill" id="escrowIdPill">#ST-104</span>
         </div>
+        <div id="milestoneList" class="stack" style="gap:10px"></div>
+      </div>
 
-        <div class="panel" style="padding:18px 20px">
-          <div class="panel-title">
-            <span class="heading-with-ico" style="gap:7px"><span class="sec-ico-sm" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Milestones</span>
-            <span class="pill" id="escrowIdPill">#ST-104</span>
+      <div style="display:grid;gap:10px">
+        <details id="walletToolsDrawer" class="subtle-drawer">
+          <summary><span id="walletToolsSummary">Wallet &amp; advanced actions</span><span>▾</span></summary>
+          <div class="drawer-body" style="padding-top:12px">
+            <div id="fundingCardTitle" style="display:none"></div>
+            <span id="fundingCardBadge" style="display:none"></span>
+            <div id="walletStatusLine" style="font-size:12px;color:#888888;margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap">
+              <span>NoirWallet: <strong id="noirStateTxt" style="color:#d4d4d4;font-weight:500">Checking…</strong></span>
+              <span>BSC Wallet: <strong id="evmStateTxt" style="color:#d4d4d4;font-weight:500">Not connected</strong></span>
+            </div>
+            <div id="noirGuidedSteps" style="display:none;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:10px">
+              <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">1 · Connect Noir</span>
+              <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">2 · Shielded ZEC / ZIP-321</span>
+              <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">3 · Bind &amp; Release on BSC</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button type="button" class="btn btn-sm" id="fundZecBtn" style="padding:7px 12px">Pay with NoirWallet</button>
+              <button type="button" class="btn btn-sm" id="showQrBtn" style="padding:7px 11px">ZIP-321 QR</button>
+              <button type="button" class="btn btn-sm" id="connectEvmBtn" style="padding:7px 11px">Connect BSC</button>
+              <button type="button" class="btn btn-sm" id="resetDemoBtn" style="padding:7px 11px">Reset</button>
+            </div>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1a1a1a">
+              <label for="zecTxidInput" style="display:block;font-size:11.5px;color:#888888;margin-bottom:6px">Attach ZEC TXID on-chain (<code class="mono" style="color:#a1a1a1">attachZecProof</code>)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input id="zecTxidInput" type="text" class="mono" placeholder="64-hex ZEC txid" autocomplete="off" style="flex:1;min-width:190px;background:#0a0a0a;color:#fff;border:1px solid #262626;border-radius:8px;padding:7px 10px;font-size:12px" />
+                <button type="button" class="btn btn-sm" id="attachOnChainBtn" style="padding:7px 12px;white-space:nowrap">Attach Proof</button>
+              </div>
+              <div style="font-size:11px;color:#737373;margin-top:8px">
+                Testnet USDT: call <code class="mono" style="color:#a1a1a1">mint(addr, 1e9)</code> on <code class="mono" style="color:#a1a1a1">0x1EC1…ED2d</code> (gas: 0.1 gwei).
+              </div>
+            </div>
           </div>
-          <div id="milestoneList" class="stack"></div>
-        </div>
+        </details>
 
         <details class="subtle-drawer">
-          <summary><span>Show contract &amp; wallet details</span><span>▾</span></summary>
+          <summary><span>Contract &amp; wallet details</span><span>▾</span></summary>
           <div class="drawer-body">
             <div class="kv-row">
               <span class="kv-key">Your ZEC Wallet</span>
@@ -1928,7 +2443,7 @@
       <div class="subhead">
         <div>
           <h2><span class="heading-with-ico"><span class="sec-ico" style="width:36px;height:36px;border-radius:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></span>Payment Receipt</span></h2>
-          <p>A shareable link that proves this payment happened—for taxes or accounting—without showing your wallet balance or other payments.</p>
+          <p>A shareable link that proves this payment happened for taxes or accounting, without showing your wallet balance or other payments.</p>
         </div>
         <div class="subhead-actions">
           <button type="button" class="btn" id="copyJsonBtn">Copy Proof Data</button>
@@ -1940,7 +2455,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px">
           <div>
             <div class="mono" style="font-size:11.5px;color:#737373;margin-bottom:4px" id="rcptId">/receipt/ST-104</div>
-            <h3 style="font-size:20px;font-weight:600;color:#ffffff;letter-spacing:-0.02em;margin-bottom:4px" id="rcptTitle">Design Sprint — Mobile Wallet UI</h3>
+            <h3 style="font-size:20px;font-weight:600;color:#ffffff;letter-spacing:-0.02em;margin-bottom:4px" id="rcptTitle">Design Sprint: Mobile Wallet UI</h3>
             <div style="font-size:12.5px;color:#888888">BNB Smart Chain (Testnet · Chain 97) ← Shielded Zcash</div>
           </div>
           <span class="pill pill-ok" id="rcptVerifyBadge">Ready to Verify</span>
@@ -2205,7 +2720,7 @@
 
     const defaultState = () => ({
       id: "ST-104",
-      title: "Design Sprint — Mobile Wallet UI",
+      title: "Design Sprint: Mobile Wallet UI",
       totalUsd: 1000,
       contractor: "0x8a4F29c14e88D0f22A9b4106C4d11f9B2e7092c1",
       refundTo: "0x3d91F0c82a7B19D4415e09C82fA44d8120Bbe4b0",
@@ -2222,9 +2737,9 @@
     });
 
     const PRESETS = {
-      design: { title: "Design Sprint — Mobile Wallet UI", totalUsd: 1000, count: 3 },
-      audit: { title: "Smart Contract Audit — Phase 1", totalUsd: 1500, count: 3 },
-      grant: { title: "DAO Builder Grant — Q1", totalUsd: 3000, count: 3 },
+      design: { title: "Design Sprint: Mobile Wallet UI", totalUsd: 1000, count: 3 },
+      audit: { title: "Smart Contract Audit: Phase 1", totalUsd: 1500, count: 3 },
+      grant: { title: "DAO Builder Grant: Q1", totalUsd: 3000, count: 3 },
       bounty: { title: "Bug Fix & Test Bounty", totalUsd: 500, count: 1 }
     };
 
@@ -2234,11 +2749,21 @@
     const randHex = (len = 64) => "0x" + Array.from({ length: len }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
     const nowTime = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
+    let _toastTimer = null;
     function toast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
+      const lower = String(msg || "").toLowerCase();
+      el.classList.remove("info", "warn");
+      if (lower.includes("preview") || lower.includes("cancel") || lower.includes("invalid") || lower.includes("enter a valid") || lower.includes("install") || lower.includes("only the")) {
+        el.classList.add("warn");
+      } else if (lower.includes("synced") || lower.includes("checking") || lower.includes("submitted") || lower.includes("loaded") || lower.includes("copied") || lower.includes("reset")) {
+        el.classList.add("info");
+      }
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function createFromSpec(title, amt, count, contractor, refundTo) {
@@ -2336,8 +2861,8 @@
       const walletSummary = document.getElementById("walletToolsSummary");
       if (walletSummary) {
         walletSummary.textContent = state.funded
-          ? "Advanced: ZIP-321 QR, Connect BSC, Attach Proof or Reset ▾"
-          : "Wallet controls, ZIP-321 QR & manual attach ▾";
+          ? "Wallet & advanced actions"
+          : "Pay with NoirWallet, ZIP-321 QR or connect BSC";
       }
 
       const guidedSteps = document.getElementById("noirGuidedSteps");
@@ -2412,7 +2937,7 @@
           <td>${m.name}</td>
           <td class="mono">${fmt(m.amount)}</td>
           <td>${m.status === 'paid' ? '<span class="pill pill-ok">Paid</span>' : m.status === 'refunded' ? '<span class="pill pill-err">Refunded</span>' : '<span class="pill">Pending</span>'}</td>
-          <td class="mono">${m.tx ? (m.simulated ? `<span style="color:#888888">Preview · ${short(m.tx)}</span>` : `<a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>`) : '—'}</td>
+          <td class="mono">${m.tx ? (m.simulated ? `<span style="color:#888888">Preview · ${short(m.tx)}</span>` : `<a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>`) : '-'}</td>
         </tr>
       `).join("");
 
@@ -2445,7 +2970,7 @@
 
     document.getElementById("quickComposer").addEventListener("submit", (e) => {
       e.preventDefault();
-      const title = document.getElementById("quickTitle").value.trim() || "Design Sprint — Mobile Wallet UI";
+      const title = document.getElementById("quickTitle").value.trim() || "Design Sprint: Mobile Wallet UI";
       const amt = Math.max(10, Number(document.getElementById("quickAmount").value || 1000));
       const contractor = document.getElementById("quickContractor").value.trim();
       const count = Number(document.getElementById("quickSplit").value);
@@ -2474,7 +2999,7 @@
       addLog("Shielded ZEC deposit verified", `Commitment ${short(state.zecHash)} · ${fmt(state.totalUsd)} USDT locked on BSC Testnet.`);
       modal.classList.remove("open");
       render();
-      toast("Preview funded locally — attach a real ZEC TXID to bind on-chain");
+      toast("Preview funded locally. Attach a real ZEC TXID to bind on-chain.");
     });
 
     window.releaseMs = (i) => {
@@ -2484,7 +3009,7 @@
       m.simulated = true;
       addLog(`Milestone ${i + 1} released (preview)`, `${fmt(m.amount)} USDT simulated locally.`);
       render();
-      toast(`Preview released ${fmt(m.amount)} USDT — use wallet for real BSC tx`);
+      toast(`Preview released ${fmt(m.amount)} USDT. Connect a wallet for a real BSC transaction.`);
     };
 
     window.refundMs = (i) => {
@@ -2500,9 +3025,9 @@
     document.getElementById("resetDemoBtn").addEventListener("click", () => {
       state = defaultState();
       document.getElementById("rcptVerifyBadge").textContent = "Ready to Verify";
-      document.getElementById("rcptDigest").textContent = "—";
+      document.getElementById("rcptDigest").textContent = "-";
       render();
-      toast("Demo reset");
+      toast("Escrow reset");
     });
 
     function updateSplitPreview() {
@@ -2570,7 +3095,7 @@
           render();
         }
         switchTab("escrow");
-        toast("Escrow loaded — try funding, releasing, or opening the receipt");
+        toast("Escrow loaded. Try funding, releasing, or opening the receipt.");
       });
     }
 
@@ -2597,7 +3122,7 @@
       connectEvmBtn.addEventListener("click", async () => {
         const evmTxt = document.getElementById("evmStateTxt");
         if (!window.ethereum) {
-          toast("No BSC wallet detected — install MetaMask or use Chrome/Brave");
+          toast("No BSC wallet detected. Install MetaMask or use Chrome/Brave.");
           if (evmTxt) evmTxt.textContent = "Not installed";
           return;
         }
@@ -2655,7 +3180,7 @@
             noirTxt.textContent = "Connected (shielded)";
             noirTxt.style.color = "#7ee2a8";
           }
-          toast("NoirWallet connected — fundingSource: shielded");
+          toast("NoirWallet connected (fundingSource: shielded)");
         } catch (err) {
           toast(err && err.message ? err.message.slice(0, 64) : "NoirWallet request cancelled");
         }
@@ -2669,7 +3194,7 @@
     // === PHASE 2: VERIFIED ESCROW #1 REPLAY & ON-CHAIN attachZecProof ===
     const VERIFIED_ESCROW_1 = {
       id: "ST-104",
-      title: "Design Sprint — Mobile Wallet UI (Escrow #1)",
+      title: "Design Sprint: Mobile Wallet UI (Escrow #1)",
       zecTxid: "cd836161cd0138d7088da0b13a90348302d8ea5cab99e8c8f42c72b7be181ba8",
       createTx: "0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57",
       attachTx: "0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde",
@@ -2677,7 +3202,7 @@
       contract: "0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff"
     };
 
-    function loadVerifiedEscrow1() {
+    function loadVerifiedEscrow1(goToTab = true) {
       if (typeof defaultState !== "function") return;
       state = defaultState();
       state.id = VERIFIED_ESCROW_1.id;
@@ -2692,9 +3217,11 @@
       const zecInput = document.getElementById("zecTxidInput");
       if (zecInput) zecInput.value = VERIFIED_ESCROW_1.zecTxid;
       render();
-      switchTab("escrow");
-      toast("Loaded verified Escrow #1 — ZEC TXID & Milestone 1 payout confirmed");
-      verifyEscrowOnChain(1);
+      if (goToTab) {
+        switchTab("escrow");
+        toast("Loaded verified Escrow #1. ZEC TXID and Milestone 1 payout confirmed.");
+        verifyEscrowOnChain(1);
+      }
     }
 
     // Upgrade Try it button to replay verified Escrow #1 state directly
@@ -2764,7 +3291,7 @@
           return;
         }
         if (typeof ethers === "undefined") {
-          toast("ethers.js still loading — try again in a second");
+          toast("ethers.js is still loading. Try again in a second.");
           return;
         }
         if (!window.ethereum) {
@@ -2871,6 +3398,11 @@
           btn.classList.add("active");
         });
       });
+
+      // Hydrate Escrow #1 silently on page load so clicking Escrow/Receipt directly is calm & verified
+      if (typeof loadVerifiedEscrow1 === "function") {
+        loadVerifiedEscrow1(false);
+      }
     })();
 
 
