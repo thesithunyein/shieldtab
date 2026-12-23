@@ -27,6 +27,9 @@ npm run deploy:bsc-testnet
 See `THREAT_MODEL.md` for honest privacy and trust boundaries.
 
 ## Live Deployment
+
+- **Live App:** https://shieldtabapp.vercel.app/
+- **GitHub:** https://github.com/thesithunyein/shieldtab
 - **Network:** BNB Smart Chain Testnet (chainId `97`)
 - **ShieldTabEscrow:** `0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff`
 - **Explorer:** https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff
