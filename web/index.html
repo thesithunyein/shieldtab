@@ -259,6 +259,16 @@
       border: 1px solid var(--border); background: #181818; color: var(--muted-light);
     }
     .pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .pill-amber { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+    .preset-pill.active { background: #ffffff; color: #000000; border-color: #ffffff; }
+    #liveProofStrip.verified {
+      background: #0c1912;
+      border-color: #2c6e49;
+      box-shadow: 0 0 0 1px rgba(126, 226, 168, 0.14);
+    }
+    .btn-quiet { opacity: 0.72; }
+    .btn-quiet:hover { opacity: 1; }
+
     .pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
     .pill-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
 
@@ -1468,7 +1478,7 @@
               <button type="button" id="verifyRpcBtn" style="background:none;border:0;padding:0;color:#7ee2a8;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Re-verify live RPC</button>
             </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:12px">
+          <div id="noirGuidedSteps" style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#737373;margin-bottom:12px">
             <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">1 · Connect Noir</span>
             <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">2 · Shielded ZEC / ZIP-321</span>
             <span style="padding:3px 8px;border:1px solid #222;border-radius:999px;background:#0c0c0c">3 · Bind &amp; Release on BSC</span>
@@ -1964,7 +1974,25 @@
 
       const fundBtn = document.getElementById("fundZecBtn");
       fundBtn.disabled = state.funded;
-      fundBtn.textContent = state.funded ? "Shielded ZEC Funded" : "Pay with NoirWallet";
+      fundBtn.textContent = state.funded ? "Shielded ZEC Funded ✓" : "Pay with NoirWallet";
+      fundBtn.classList.toggle("btn-quiet", state.funded);
+
+      const proofStrip = document.getElementById("liveProofStrip");
+      if (proofStrip) proofStrip.classList.toggle("verified", state.funded);
+
+      const guidedSteps = document.getElementById("noirGuidedSteps");
+      if (guidedSteps) guidedSteps.style.display = state.funded ? "none" : "flex";
+
+      ["showQrBtn", "connectEvmBtn", "resetDemoBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("btn-quiet", state.funded);
+      });
+
+      const attachEl = document.getElementById("attachOnChainBtn");
+      if (attachEl && state.funded && !attachEl.disabled) {
+        attachEl.style.borderColor = "#2c6e49";
+        attachEl.style.background = "#102018";
+      }
 
       const steps = [
         { l: "Invoice Created", s: `#${state.id}`, done: true },
@@ -1989,7 +2017,7 @@
           <div class="ms-row">
             <div>
               <div class="ms-title">${m.name}</div>
-              <div class="ms-sub">Due ${m.deadline}${m.tx ? ' · ' + short(m.tx) : ''}</div>
+              <div class="ms-sub">Due ${m.deadline}${m.tx ? ` · <a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#a1a1a1;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>` : ''}</div>
             </div>
             <div class="ms-actions">
               <span class="amt">${fmt(m.amount)}</span>
@@ -2022,7 +2050,7 @@
           <td>${m.name}</td>
           <td class="mono">${fmt(m.amount)}</td>
           <td>${m.status === 'paid' ? '<span class="pill pill-ok">Paid</span>' : m.status === 'refunded' ? '<span class="pill pill-err">Refunded</span>' : '<span class="pill">Pending</span>'}</td>
-          <td class="mono">${m.tx ? short(m.tx) : '—'}</td>
+          <td class="mono">${m.tx ? `<a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>` : '—'}</td>
         </tr>
       `).join("");
 
@@ -2293,14 +2321,15 @@
       state.funded = true;
       state.zecHash = "0x" + VERIFIED_ESCROW_1.zecTxid;
       if (state.milestones && state.milestones.length > 0) {
-        state.milestones[0].status = "released";
-        state.milestones[0].txHash = VERIFIED_ESCROW_1.payoutTx;
+        state.milestones[0].status = "paid";
+        state.milestones[0].tx = VERIFIED_ESCROW_1.payoutTx;
       }
       const zecInput = document.getElementById("zecTxidInput");
       if (zecInput) zecInput.value = VERIFIED_ESCROW_1.zecTxid;
       render();
       switchTab("escrow");
       toast("Loaded verified Escrow #1 — ZEC TXID & Milestone 1 payout confirmed");
+      verifyEscrowOnChain(1);
     }
 
     // Upgrade Try it button to replay verified Escrow #1 state directly
@@ -2337,8 +2366,8 @@
         if (data.milestones && data.milestones.length > 0 && state.milestones) {
           data.milestones.forEach((m, i) => {
             if (state.milestones[i] && m.released) {
-              state.milestones[i].status = "released";
-              if (escrowId === 1 && i === 0) state.milestones[i].txHash = VERIFIED_ESCROW_1.payoutTx;
+              state.milestones[i].status = "paid";
+              if (escrowId === 1 && i === 0) state.milestones[i].tx = VERIFIED_ESCROW_1.payoutTx;
             } else if (state.milestones[i] && m.refunded) {
               state.milestones[i].status = "refunded";
             }
@@ -2454,18 +2483,28 @@
         if (v === "3") {
           pPill.textContent = "Privacy: Strong";
           pPill.className = "pill pill-ok";
+          pPill.title = "3 uneven milestones with staggered deadlines reduce timing and amount correlation.";
         } else if (v === "2") {
           pPill.textContent = "Privacy: Better";
           pPill.className = "pill";
+          pPill.title = "2 split milestones reduce correlation vs. a single lump-sum payout.";
         } else {
           pPill.textContent = "Privacy: Basic";
           pPill.className = "pill pill-amber";
+          pPill.title = "Single 100% payout is easier to correlate on public chains. Consider splitting.";
         }
       }
       if (qSplit) {
         qSplit.addEventListener("change", updatePrivacyScore);
         updatePrivacyScore();
       }
+
+      document.querySelectorAll(".preset-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
     })();
 
   </script>
