@@ -1510,6 +1510,26 @@
       color: #4ade80 !important;
     }
 
+  
+    #topCtaBtn.is-connected {
+      background: #0a0a0a !important;
+      border-color: #262626 !important;
+      color: #fafafa !important;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #topCtaBtn.is-connected::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -1530,7 +1550,7 @@
     </div>
     <div class="topbar-right">
       <span id="networkBadge" class="pill" style="font-family:var(--mono);font-size:10.5px;padding:4px 9px;color:var(--muted)">BSC TESTNET · 97</span>
-      <button class="btn btn-white btn-sm" id="topCtaBtn">Open</button>
+      <button type="button" class="btn btn-white btn-sm" id="topCtaBtn">Connect Wallet</button>
     </div>
   </header>
 
@@ -2957,7 +2977,46 @@
     document.querySelectorAll("[data-tab]").forEach(el => {
       el.addEventListener("click", () => switchTab(el.dataset.tab));
     });
-    document.getElementById("topCtaBtn").addEventListener("click", () => switchTab("escrow"));
+    document.getElementById("topCtaBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("topCtaBtn");
+      const evmTxt = document.getElementById("evmStateTxt");
+      const innerBtn = document.getElementById("connectEvmBtn");
+      if (!window.ethereum) {
+        toast("No BSC wallet detected. Install MetaMask or use Chrome/Brave.");
+        if (evmTxt) evmTxt.textContent = "Not installed";
+        return;
+      }
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        try {
+          await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x61" }] });
+        } catch (switchErr) {
+          if (switchErr && switchErr.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: "0x61",
+                chainName: "BSC Testnet",
+                nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+                rpcUrls: ["https://data-seed-prebsc-1-s1.bnbchain.org:8545/"],
+                blockExplorerUrls: ["https://testnet.bscscan.com"]
+              }]
+            });
+          }
+        }
+        const addr = accounts && accounts[0] ? accounts[0] : "";
+        if (addr) {
+          const shortAddr = addr.slice(0, 6) + "..." + addr.slice(-4);
+          btn.textContent = shortAddr;
+          btn.classList.add("is-connected");
+          if (evmTxt) evmTxt.textContent = shortAddr + " (BSC 97)";
+          if (innerBtn) innerBtn.textContent = shortAddr;
+          toast("Connected BSC Testnet: " + shortAddr);
+        }
+      } catch (err) {
+        toast("Wallet connection cancelled.");
+      }
+    });
     document.getElementById("jumpSampleBtn").addEventListener("click", () => switchTab("receipt"));
     document.getElementById("openReceiptBtn").addEventListener("click", () => switchTab("receipt"));
 
