@@ -43,3 +43,4 @@ See `THREAT_MODEL.md` for honest privacy and trust boundaries.
 | **Escrow #1 Created (`createEscrow`)** | [0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57](https://testnet.bscscan.com/tx/0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57) |
 | **Milestone 1 Released (300 mUSDT)** | [0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1](https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1) |
 | **Shielded ZEC Tx (Testnet · Block 4,767,255 · 1 TAZ)** | `cd836161cd0138d7088da0b13a90348302d8ea5cab99e8c8f42c72b7be181ba8` (Unified Address · shielded) |
+| **On-Chain ZEC Proof (`attachZecProof`)** | [0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde](https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde) |
