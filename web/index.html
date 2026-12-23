@@ -1660,7 +1660,7 @@
         </div>
         <div class="kv-row" style="margin-bottom:14px">
           <span class="kv-key">Verification Hash</span>
-          <span class="kv-val mono" id="rcptDigest">Click "Verify Receipt"</span>
+          <span class="kv-val mono" id="rcptDigest">Pending verification</span>
         </div>
 
         <div style="border:1px solid #1f1f1f;border-radius:12px;overflow:hidden">
@@ -2066,14 +2066,14 @@
       document.getElementById("milestoneList").innerHTML = state.milestones.map((m, i) => {
         let pill = `<span class="pill">Awaiting ZEC</span>`;
         if (state.funded && m.status === "waiting") pill = `<span class="pill pill-warn">Locked</span>`;
-        if (m.status === "paid") pill = `<span class="pill pill-ok">Paid on BSC</span>`;
-        if (m.status === "refunded") pill = `<span class="pill pill-err">Refunded</span>`;
+        if (m.status === "paid") pill = m.simulated ? `<span class="pill">Paid (Preview)</span>` : `<span class="pill pill-ok">Paid on BSC</span>`;
+        if (m.status === "refunded") pill = m.simulated ? `<span class="pill">Refunded (Preview)</span>` : `<span class="pill pill-err">Refunded</span>`;
         const canAct = state.funded && m.status === "waiting";
         return `
           <div class="ms-row ${m.status === 'paid' ? 'is-paid' : ''}">
             <div>
               <div class="ms-title">${m.name}</div>
-              <div class="ms-sub">Due ${m.deadline}${m.tx ? ` · <a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#a1a1a1;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>` : ''}</div>
+              <div class="ms-sub">Due ${m.deadline}${m.tx ? (m.simulated ? ` · Preview · ${short(m.tx)}` : ` · <a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#a1a1a1;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>`) : ''}</div>
             </div>
             <div class="ms-actions">
               <span class="amt">${fmt(m.amount)}</span>
@@ -2086,14 +2086,6 @@
           </div>
         `;
       }).join("");
-
-      const _evLog = document.getElementById("eventLog"); if (_evLog) _evLog.innerHTML = state.logs.map(l => `
-        <div class="log-item">
-          <strong>${l.title}</strong>
-          <div>${l.desc}</div>
-          <span class="log-time">${l.time}</span>
-        </div>
-      `).join("");
 
       document.getElementById("rcptId").textContent = `/receipt/${state.id}`;
       document.getElementById("rcptTitle").textContent = state.title;
@@ -2116,7 +2108,7 @@
           <td>${m.name}</td>
           <td class="mono">${fmt(m.amount)}</td>
           <td>${m.status === 'paid' ? '<span class="pill pill-ok">Paid</span>' : m.status === 'refunded' ? '<span class="pill pill-err">Refunded</span>' : '<span class="pill">Pending</span>'}</td>
-          <td class="mono">${m.tx ? `<a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>` : '—'}</td>
+          <td class="mono">${m.tx ? (m.simulated ? `<span style="color:#888888">Preview · ${short(m.tx)}</span>` : `<a href="https://testnet.bscscan.com/tx/${m.tx}" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">${short(m.tx)} ↗</a>`) : '—'}</td>
         </tr>
       `).join("");
 
@@ -2157,7 +2149,7 @@
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(`https://shieldtab.app/invoice/${state.id}`);
+      navigator.clipboard?.writeText(`https://shieldtabapp.vercel.app/?invoice=${state.id}`);
       toast(`Copied invoice link #${state.id}`);
     });
 
@@ -2178,31 +2170,33 @@
       addLog("Shielded ZEC deposit verified", `Commitment ${short(state.zecHash)} · ${fmt(state.totalUsd)} USDT locked on BSC Testnet.`);
       modal.classList.remove("open");
       render();
-      toast("Escrow funded with shielded ZEC");
+      toast("Preview funded locally — attach a real ZEC TXID to bind on-chain");
     });
 
     window.releaseMs = (i) => {
       const m = state.milestones[i];
       m.status = "paid";
       m.tx = randHex(64);
-      addLog(`Milestone ${i + 1} released`, `${fmt(m.amount)} USDT sent to ${short(state.contractor)} (${short(m.tx)}).`);
+      m.simulated = true;
+      addLog(`Milestone ${i + 1} released (preview)`, `${fmt(m.amount)} USDT simulated locally.`);
       render();
-      toast(`Released ${fmt(m.amount)} USDT on BSC`);
+      toast(`Preview released ${fmt(m.amount)} USDT — use wallet for real BSC tx`);
     };
 
     window.refundMs = (i) => {
       const m = state.milestones[i];
       m.status = "refunded";
       m.tx = randHex(64);
-      addLog(`Milestone ${i + 1} refunded`, `${fmt(m.amount)} USDT returned to fresh address ${short(state.refundTo)}.`);
+      m.simulated = true;
+      addLog(`Milestone ${i + 1} refunded (preview)`, `${fmt(m.amount)} USDT refund simulated locally.`);
       render();
-      toast(`Refunded ${fmt(m.amount)} USDT`);
+      toast(`Preview refunded ${fmt(m.amount)} USDT`);
     };
 
     document.getElementById("resetDemoBtn").addEventListener("click", () => {
       state = defaultState();
       document.getElementById("rcptVerifyBadge").textContent = "Ready to Verify";
-      document.getElementById("rcptDigest").textContent = 'Click "Verify Receipt"';
+      document.getElementById("rcptDigest").textContent = "—";
       render();
       toast("Demo reset");
     });
@@ -2389,6 +2383,7 @@
       if (state.milestones && state.milestones.length > 0) {
         state.milestones[0].status = "paid";
         state.milestones[0].tx = VERIFIED_ESCROW_1.payoutTx;
+        state.milestones[0].simulated = false;
       }
       const zecInput = document.getElementById("zecTxidInput");
       if (zecInput) zecInput.value = VERIFIED_ESCROW_1.zecTxid;
@@ -2433,6 +2428,7 @@
           data.milestones.forEach((m, i) => {
             if (state.milestones[i] && m.released) {
               state.milestones[i].status = "paid";
+              state.milestones[i].simulated = false;
               if (escrowId === 1 && i === 0) state.milestones[i].tx = VERIFIED_ESCROW_1.payoutTx;
             } else if (state.milestones[i] && m.refunded) {
               state.milestones[i].status = "refunded";
