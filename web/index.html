@@ -1624,6 +1624,49 @@
       <button type="button" class="ghost-arrow-link" style="margin-top:0;color:var(--muted)" data-tab="create">Advanced refund settings →</button>
     </div>
 
+    
+    <div id="liveProofPanel" style="width:100%;max-width:760px;margin:28px auto 0;background:#0a0a0a;border:1px solid var(--border);border-radius:14px;padding:16px 18px;text-align:left">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#fff">Live On-Chain Proof · Escrow #1</span>
+          <span id="heroRpcBadge" class="pill" style="font-family:var(--mono);font-size:10px;padding:3px 8px;color:#d4d4d4;border-color:#2e2e2e;background:#141414">M1 300 released · M2 400 + M3 300 locked</span>
+        </div>
+        <button type="button" id="heroReverifyBtn" class="btn btn-sm" style="background:#141414;border:1px solid #2e2e2e;color:#fff;padding:5px 11px;font-size:11.5px;border-radius:8px;cursor:pointer">Re-verify live from RPC</button>
+      </div>
+
+      <div style="display:grid;gap:6px;font-size:11.5px;line-height:1.45">
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">ZEC Testnet TXID (1 TAZ)</span>
+          <span class="mono" style="color:#e5e5e5;word-break:break-all">cd836161cd0138d7088da0b13a90348302d8ea5cab99e8c8f42c72b7be181ba8 <span style="color:#737373">(Blk 4,767,255)</span></span>
+        </div>
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">ShieldTabEscrow (97)</span>
+          <a class="mono" style="color:#e5e5e5;text-decoration:underline;text-underline-offset:2px;word-break:break-all" href="https://testnet.bscscan.com/address/0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff" target="_blank" rel="noopener">0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff</a>
+        </div>
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">createEscrow (#1)</span>
+          <a class="mono" style="color:#d4d4d4;text-decoration:underline;text-underline-offset:2px;word-break:break-all" href="https://testnet.bscscan.com/tx/0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57" target="_blank" rel="noopener">0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57</a>
+        </div>
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">attachZecProof (bytes32)</span>
+          <a class="mono" style="color:#d4d4d4;text-decoration:underline;text-underline-offset:2px;word-break:break-all" href="https://testnet.bscscan.com/tx/0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde" target="_blank" rel="noopener">0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde</a>
+        </div>
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">Release M1 (300 mUSDT)</span>
+          <a class="mono" style="color:#d4d4d4;text-decoration:underline;text-underline-offset:2px;word-break:break-all" href="https://testnet.bscscan.com/tx/0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1" target="_blank" rel="noopener">0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1</a>
+        </div>
+        <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
+          <span style="color:var(--muted)">SHA-256 Receipt Digest</span>
+          <span id="heroSha256" class="mono" style="color:#a78bfa;word-break:break-all">Computing…</span>
+        </div>
+      </div>
+
+      <div id="heroRpcStatus" style="margin-top:10px;padding-top:10px;border-top:1px solid #1f1f1f;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)">
+        <span>Private vs Public: <strong style="color:#d4d4d4;font-weight:500">Shielded ZEC sender/balance = Private</strong> · Escrow rules &amp; bytes32 hash = Public · Receipt = Shareable SHA-256</span>
+        <span id="heroRpcMeta" class="mono" style="color:#737373">RPC: ready</span>
+      </div>
+    </div>
+
     <div class="below-fold" id="how-it-works">
       <div>
         <div class="section-eyebrow">How it works</div>
@@ -3655,5 +3698,71 @@
     })();
 
   </script>
+
+<script>
+(function () {
+  const CANONICAL_PROOF = JSON.stringify({
+    escrowId: 1,
+    chainId: 97,
+    escrowContract: "0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff",
+    zecTestnetTxid: "cd836161cd0138d7088da0b13a90348302d8ea5cab99e8c8f42c72b7be181ba8",
+    createEscrowTx: "0x5e7ef893a844336c81c4ae1f1aa749df50e636b6a6fcec6ade3dd2354ce37c57",
+    attachZecProofTx: "0x6769df6f6487c75b62d1499e61c0b6b304778d03d09b0c3027111a91bafb3dde",
+    milestone1PayoutTx: "0x91f2c992dfa0f419cc48c2f55b6b004164fbcfb6827e46290242a5f28836bdf1"
+  });
+
+  async function computeHeroSha() {
+    const el = document.getElementById("heroSha256");
+    if (!el || !window.crypto || !window.crypto.subtle) return;
+    try {
+      const data = new TextEncoder().encode(CANONICAL_PROOF);
+      const buf = await window.crypto.subtle.digest("SHA-256", data);
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      el.textContent = hex;
+    } catch (e) {
+      el.textContent = "Unavailable in this browser context";
+    }
+  }
+
+  async function reverifyHeroRpc() {
+    const btn = document.getElementById("heroReverifyBtn");
+    const badge = document.getElementById("heroRpcBadge");
+    const meta = document.getElementById("heroRpcMeta");
+    if (!badge || !meta) return;
+    if (btn) { btn.disabled = true; btn.textContent = "Verifying…"; }
+    meta.textContent = "RPC: querying getEscrow(1)…";
+    try {
+      if (!window.ethers) throw new Error("ethers not loaded");
+      const rpc = new window.ethers.JsonRpcProvider("https://data-seed-prebsc-1-s1.bnbchain.org:8545");
+      const abi = [
+        "function getEscrow(uint256) view returns (address payer, address contractor, address refundTo, address token, bytes32 zecFundingHash, tuple(uint256 amount, uint64 deadline, bool released, bool refunded)[] milestones)"
+      ];
+      const c = new window.ethers.Contract("0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff", abi, rpc);
+      const res = await c.getEscrow(1);
+      const parts = res.milestones.map((m, i) => {
+        const amt = Math.round(Number(window.ethers.formatUnits(m.amount, 6)));
+        const st = m.released ? "released" : (m.refunded ? "refunded" : "locked");
+        return "M" + (i + 1) + " " + amt + " " + st;
+      });
+      const block = await rpc.getBlockNumber();
+      const hashMatch = res.zecFundingHash.toLowerCase() === "0xcd836161cd0138d7088da0b13a90348302d8ea5cab99e8c8f42c72b7be181ba8";
+      badge.textContent = parts.join(" · ");
+      badge.style.borderColor = hashMatch ? "#22c55e" : "#eab308";
+      badge.style.color = hashMatch ? "#bbf7d0" : "#fde68a";
+      meta.textContent = "RPC verified · block " + block + (hashMatch ? " · zecHash MATCH" : " · zecHash CHECK");
+    } catch (err) {
+      meta.textContent = "RPC error: " + (err && err.message ? err.message.slice(0, 48) : "unreachable");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Re-verify live from RPC"; }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    computeHeroSha();
+    const btn = document.getElementById("heroReverifyBtn");
+    if (btn) btn.addEventListener("click", reverifyHeroRpc);
+  });
+})();
+</script>
 </body>
 </html>
