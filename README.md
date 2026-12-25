@@ -190,3 +190,13 @@ npm test
 
 ## Privacy Split Score (Correlation Resistance)
 Uneven milestone splits (such as `30 / 40 / 30` instead of a single lump `100%` transfer) reduce straightforward 1:1 amount/timing correlation between the shielded ZEC funding step and BSC Testnet payouts.
+
+### Escrow #2: Full Release + Refund Lifecycle Proof (BSC Testnet 97)
+
+Demonstrates the complete non-custodial **create -> release -> deadline expiry -> refund** path on the exact same `ShieldTabEscrow` contract (`0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff`). Uses an uneven **35 / 15 mUSDT** split with `zecFundingHash = bytes32(0)` (BSC-only lifecycle demo; never reuses Escrow #1's ZEC TXID).
+
+| Step | Details | Tx Link |
+| --- | --- | --- |
+| `createEscrow` (#2) | 50 mUSDT (35 M1 / 15 M2 uneven split) | [`0x6f9a11042ae3504a1f8120dfc1f9f17539e8156676e54dc20a8d8047abbdcc57`](https://testnet.bscscan.com/tx/0x6f9a11042ae3504a1f8120dfc1f9f17539e8156676e54dc20a8d8047abbdcc57) |
+| `approveAndRelease(2, 0)` | M1: `35.0 mUSDT` (`released=true`, deadline `1798263800`) | [`0x30a4c9839ba5ac5f291b47ea1c97a8ec21400fb537fad96bfc1a050aacd78abc`](https://testnet.bscscan.com/tx/0x30a4c9839ba5ac5f291b47ea1c97a8ec21400fb537fad96bfc1a050aacd78abc) |
+| `refundMilestone(2, 1)` | M2: `15.0 mUSDT` (`refunded=true`, deadline `1798177425`) | [`0xdeabd28c698ee16e3576d6cd08915f54813a056ac82a33fe0d23bdfad7cbda94`](https://testnet.bscscan.com/tx/0xdeabd28c698ee16e3576d6cd08915f54813a056ac82a33fe0d23bdfad7cbda94) |
