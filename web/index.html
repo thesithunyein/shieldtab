@@ -3655,5 +3655,21 @@
     })();
 
   </script>
+
+<script>
+(function () {
+  function openDeepLink() {
+    if (window.location.pathname.indexOf("/receipt") === 0) {
+      var btn = document.querySelector('[data-tab="receipt"]');
+      if (btn) btn.click();
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(openDeepLink, 60); });
+  } else {
+    setTimeout(openDeepLink, 60);
+  }
+})();
+</script>
 </body>
 </html>

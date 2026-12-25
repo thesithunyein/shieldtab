@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/receipt/:id*", "destination": "/index.html" },
+    { "source": "/receipt", "destination": "/index.html" }
+  ]
+}
