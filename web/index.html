@@ -1634,6 +1634,9 @@
         <button type="button" id="heroReverifyBtn" class="btn btn-sm" style="background:#141414;border:1px solid #2e2e2e;color:#fff;padding:5px 11px;font-size:11.5px;border-radius:8px;cursor:pointer">Re-verify live from RPC</button>
       </div>
 
+      <div style="font-size:10.5px;color:#a3a3a3;background:#141414;border:1px solid #262626;border-radius:8px;padding:6px 10px;margin-bottom:10px">
+        <strong style="color:#fff;font-weight:500">Escrow #1 status note:</strong> M1 (300 mUSDT) released; M2 (400) + M3 (300) remain locked on-chain until deadlines (<span class="mono">1799212505</span> / <span class="mono">1799817305</span>). Full create, release, and permissionless refund lifecycle is proven live on <strong style="color:#bbf7d0;font-weight:500">Escrow #2</strong> below.
+      </div>
       <div style="display:grid;gap:6px;font-size:11.5px;line-height:1.45">
         <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
           <span style="color:var(--muted)">ZEC Testnet TXID (1 TAZ)</span>
@@ -1666,6 +1669,7 @@
           <span style="font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#fff">Full Release + Refund Proof · Escrow #2</span>
           <span class="pill" style="font-family:var(--mono);font-size:9.5px;padding:2px 7px;color:#bbf7d0;border-color:#22c55e;background:#052e16">35 RELEASED · 15 REFUNDED</span>
           <span style="color:#737373">(BSC-only lifecycle demo, zero zecFundingHash)</span>
+          <button type="button" id="heroReverifyE2Btn" class="btn btn-sm" style="margin-left:auto;background:#141414;border:1px solid #2e2e2e;color:#fff;padding:3px 9px;font-size:10.5px;border-radius:7px;cursor:pointer">Re-verify #2 from RPC</button>
         </div>
         <div style="display:grid;grid-template-columns:155px 1fr;gap:8px;align-items:baseline">
           <span style="color:var(--muted)">createEscrow (#2)</span>
@@ -3781,6 +3785,46 @@
     computeHeroSha();
     const btn = document.getElementById("heroReverifyBtn");
     if (btn) btn.addEventListener("click", reverifyHeroRpc);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  async function reverifyEscrow2() {
+    const btn = document.getElementById("heroReverifyE2Btn");
+    const meta = document.getElementById("heroRpcMeta");
+    if (!btn) return;
+    btn.disabled = true;
+    btn.textContent = "Verifying #2…";
+    try {
+      if (!window.ethers) throw new Error("ethers not loaded");
+      const rpc = new window.ethers.JsonRpcProvider("https://data-seed-prebsc-1-s1.bnbchain.org:8545");
+      const abi = [
+        "function getEscrow(uint256) view returns (address payer, address contractor, address refundTo, address token, bytes32 zecFundingHash, tuple(uint256 amount, uint64 deadline, bool released, bool refunded)[] milestones)"
+      ];
+      const c = new window.ethers.Contract("0xb3855801D26B2a206734f80d9712Ea2F5DAD73ff", abi, rpc);
+      const res = await c.getEscrow(2);
+      const parts = res.milestones.map((m, i) => {
+        const amt = Math.round(Number(window.ethers.formatUnits(m.amount, 6)));
+        const st = m.released ? "released" : (m.refunded ? "refunded" : "locked");
+        return "M" + (i + 1) + " " + amt + " " + st;
+      });
+      const block = await rpc.getBlockNumber();
+      if (meta) meta.textContent = "Escrow #2 live: " + parts.join(" · ") + " · block " + block;
+      btn.textContent = "Verified #2 ✓";
+      btn.style.borderColor = "#22c55e";
+      btn.style.color = "#bbf7d0";
+    } catch (err) {
+      if (meta) meta.textContent = "Escrow #2 RPC error: " + (err && err.message ? err.message.slice(0, 48) : "unreachable");
+      btn.textContent = "Re-verify #2 from RPC";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("heroReverifyE2Btn");
+    if (btn) btn.addEventListener("click", reverifyEscrow2);
   });
 })();
 </script>
